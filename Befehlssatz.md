@@ -57,7 +57,7 @@ Kürzelerklärung:
 * **Qf1** 	ist der Inhalt des ersten Quellregisters aus den Float-Registern
 * **Qf2** 	ist der Inhalt des zweiten Quellregisters aus den Float-Registern
 * **PC**	ist der Programmzähler
-* **IMO** 	ist der Immediate Wert
+* **IMO** 	ist der Immediate Wert, für Verrechnungen werden oben 16 Nullen ergänzt bzw. das Vorzeichen aufgeblasen
 * **x**	markiert Bits, die Eingaben darstellen
 * **z**	markiert Bits, die Ignoriert werden
 
