@@ -2,6 +2,8 @@
 Die **H**albleiter**a**nsammlung für **n**icht so große **S**piele (kurz Hans) ist der Prozessor des Systems. 
 
 Die Begriffe Instruktion und Befehl werden überall gleichbedeutend benutzt.
+Ein Takt ist ein hoch und runter des Taktgebers.
+Ein Zyklus ist die vollständige Ausführung eines Befehls.
 
 # Aufbau
 Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist der MIPS nachempfunden, allerdings stark vereinfacht (*und verschlechtert* <--noch entfernen). In den Modulen steht "EXTERN" dafür, dass das Ziel bzw. der Urpsrung dieses Signals ein Modul außerhalb des Prozessors ist.
@@ -48,3 +50,30 @@ Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, das
 Die Register speichern Daten, um diese möglichst schnell Befehlsübergreifend verwenden zu können. Das Registermodul erlaubt zwei Quellregister anzugeben. Deren Inhalte liegen dann an den entsprechenden Ausgängen an. Außerdem kann ein Zielregister angegeben werden, wodurch die Daten dieses Registers überschrieben werden. Hans hat **zwei Registersätze mit jeweils 32 Registern**. Welcher Registersatz verwendet wird, entscheidet das höchstwertigste Bit in der Registeradresse.
 1. Allgemeine Register. Hier werden grundsätzlich Int- und Logikoperationen und alle anderen Befehle, die nicht in den anderen Sätzen ausgeführt werden, ausgeführt. Das Register mit Index 0 ist hier ein Nullregister. D.h. sein Wert ist immer 0 und kann auch nicht überschrieben werden.
 2. Gleitkommaregister. Hier werden alle Berechnungen mit Gleitkommaarithmetik ausgeführt.
+
+## Steuerung
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| BefehlGeladen			| Eingang | Steuerung| Falls hoch, ist der nächste Befehl bereit zum ausgeführt werden |
+| LoadBefehl				| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein Load |
+| StoreBefehl				| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein Store |
+| JALBefehl				| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein JAL |
+| UnbedingterSprungBefehl	| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein unbedingter Sprung |
+| BedingterSprungBefehl	| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein bedingter Sprung |
+| Bedingung				| Eingang | Nullprüfer | Falls hoch, ist die Bedingung für bedingte Sprünge erfüllt |
+| ALUFertig				| Eingang | Alu | Falls hoch, ist das Ergebnis von der ALU bereit |
+| DatenGeladen				| Eingang | EXTERN | Falls hoch, sind externe Daten bereit |
+| DatenGespeichert			| Eingang | EXTERN | Falls hoch, sind externe Daten gespeichert |
+| Clock					| Eingang | EXTERN | Der Taktgeber des Prozessors |
+| Reset					| Eingang | EXTERN | Das Resetsignal des Prozessors |
+| LoadBefehlSignal			| Ausgang | EXTERN | Falls hoch, soll von extern der nächste Befehl geladen werden |
+| DekodierSignal			| Ausgang | Instruktionsdekodierer | Falls hoch, soll der nächste Befehl dekodiert werden |
+| ALUStartSignal			| Ausgang | Alu | Falls hoch, soll die Alu mit dem Rechnen beginnen <br> (Ist nur für einen Takt hoch) |
+| RegisterSchreibSignal			| Ausgang | Register | Falls hoch, soll Zieldaten in das Zielregister geschrieben werden |
+| LoadDatenSignal			| Ausgang | EXTERN | Falls hoch, soll von extern Daten geladen werden |
+| StoreDatenSignal			| Ausgang | EXTERN | Falls hoch, soll nach extern Daten gespeichert werden |
+| PCSignal					| Ausgang | Programmzähler | Falls hoch, soll der PC aktualisiert werden |
+| PCSprungSignal			| Ausgang | Programmzähler| Falls hoch, soll der PC überschrieben werden |
+
+
+Die Steuerung koordiniert die Module im Hans. Sie gibt Startsignale an die Module entsprechend der aktuellen Phase innerhalb eines Zyklus.
