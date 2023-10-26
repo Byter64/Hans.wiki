@@ -45,6 +45,6 @@ Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, das
 | QuellDaten1[31:0]  | Ausgang | MultiplexerNeuerPC, <br> Nullprüfer, <br> MultiplexerAluDaten2 | Die Daten des Registers QuellRegister1 |
 | QuellDaten2[31:0]  | Ausgang | MultiplexerAluDaten, <br> EXTERN | Die Daten des Registers QuellRegister2 |
 
-Die Register speichern Daten, um diese möglichst schnell Befehlsübergreifend verwenden zu können. Das Registermodul erlaubt zwei Quellregister anzugeben. Deren Inhalte liegen dann an den entsprechenden Ausgängen an. Außerdem kann ein Zielregister angegeben werden, wodurch die Daten dieses Registers überschrieben werden. Hans hat **zwei Registersätze mit jeweils 32 Registern**. 
+Die Register speichern Daten, um diese möglichst schnell Befehlsübergreifend verwenden zu können. Das Registermodul erlaubt zwei Quellregister anzugeben. Deren Inhalte liegen dann an den entsprechenden Ausgängen an. Außerdem kann ein Zielregister angegeben werden, wodurch die Daten dieses Registers überschrieben werden. Hans hat **zwei Registersätze mit jeweils 32 Registern**. Welcher Registersatz verwendet wird, entscheidet das höchstwertigste Bit in der Registeradresse.
 1. Allgemeine Register. Hier werden grundsätzlich Int- und Logikoperationen und alle anderen Befehle, die nicht in den anderen Sätzen ausgeführt werden, ausgeführt. Das Register mit Index 0 ist hier ein Nullregister. D.h. sein Wert ist immer 0 und kann auch nicht überschrieben werden.
 2. Gleitkommaregister. Hier werden alle Berechnungen mit Gleitkommaarithmetik ausgeführt.
