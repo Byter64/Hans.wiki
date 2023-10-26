@@ -1,1 +1,33 @@
-Wer das liest ist dumm
+# Allgemein
+Die **H**albleiter**a**nsammlung für **n**icht so große **S**piele (kurz Hans) ist der Prozessor des Systems. 
+
+Die Begriffe Instruktion und Befehl werden überall gleichbedeutend benutzt.
+
+# Aufbau
+Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist der MIPS nachempfunden, allerdings stark vereinfacht (*und verschlechtert* <--noch entfernen). In den Modulen steht "EXTERN" dafür, dass das Ziel bzw. der Urpsrung dieses Signals ein Modul außerhalb des Prozessors ist.
+
+## Instruktionsdekodierer
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| Instruktion[31:0] | Eingang | EXTERN | Der nächste Befehl, der dekodiert werden soll|
+| DekodierSignal | Eingang | Steuerung | Falls hoch, wird Instruktion[31:0] nun dekodiert |
+| Clock | Eingang | EXTERN | Der Taktgeber für den Prozessor |
+| Reset | Eingang | EXTERN | Das Resetsignal für den Prozessor |
+| QuellRegister1[5:0] | Ausgang | Register | Das erste Quellregister der Instruktion |
+| QuellRegister2[5:0] | Ausgang | Register | Das zweite Quellregister der Instruktion |
+| ZielRegister[5:0] | Ausgang | Register | Das Zielregister der Instruktion |
+| IDaten[25:0] | Ausgang | MultiplexerAluDaten | Der Immediateoperand der Instruktion |
+| KleinerImmediateAktiv | Ausgang| MultiplexerAluDaten | Falls hoch, hat die Instruktion einen 16-Bit Immediateoperand |
+| GrosserImmediateAktiv | Ausgang| MultiplexerAluDaten | Falls hoch, hat die Instruktion einen 26-Bit Immediateoperand |
+| FunktionsCode[5:0] | Ausgang | ALU | Der Funktinscode für die Alu |
+| JALBefehl | Ausgang | MultiplexerZielDaten, <br> Steuerung  | Falls hoch, ist der Befehl ein JAL |
+| RelativerSprung | Ausgang | MultiplexerZielDaten| Falls hoch, ist der Befehl ein Sprungbefehl, der relativ zum PC springt |
+| LoadBefehl | Ausgang | MultiplexerZielDaten, <br> Steuerung | Falls hoch, ist der Befehl ein Load |
+| StoreBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Store |
+| UnbedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der ohne Bedingung springt |
+| BedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der bei erfüllter Bedingung springt |
+| AbsoluterSprung | Ausgang | MultiplexerAluDaten2 | Falls hoch, ist der Befehl ein Sprungbefehl, der den PC setzt |
+
+Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, dass er für die restlichen Module alle relevanten Informationen möglichst direkt zur Verfügung stellt. Daraus ergeben sich ein paar Besonderheiten:
+1. Bei relativen Sprungbefehlen muss der Instruktionsdekodierer an die Alu den Funktionscode für eine Intaddition geben, weil hier die Alu den aktuellen PC mit dem Immediateoperand addieren muss.
+2. Bei Storebefehlen muss der Instruktionsdekodierer die Bits im Befehl für das Zielregister statt an Zielregister an Quellregister2 weitergeben. Denn der Storebefehl braucht eigentlich zwei Quellregister. Eins, das die Adresse, an die gespeichert wird anzugeben (Quellregister1), und eins, um die Daten, die gespeichert werden sollen, anzugeben (Quellregister2).
