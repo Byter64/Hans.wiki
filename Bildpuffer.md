@@ -19,5 +19,4 @@ Die 8 Bit sind aufgeteilt in RGB, wobei die Bits [7:5] den roten, [4:2] den grü
 Die Ausgabe der PixelData[7:0] passiert asynchron, weshalb Clock_Ausgang zurzeit nicht benutzt wird.
 
 Das Schreiben einer Farbe in den Bildpuffer passiert synchron mit Clock_Eingang.
-
 Dafür muss die Addresse innerhalb der Dimension des Bildes und das Schreibsignal gesetzt sein.
