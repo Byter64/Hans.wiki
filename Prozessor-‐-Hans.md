@@ -31,3 +31,16 @@ Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist
 Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, dass er für die restlichen Module alle relevanten Informationen möglichst direkt zur Verfügung stellt. Daraus ergeben sich ein paar Besonderheiten:
 1. Bei relativen Sprungbefehlen muss der Instruktionsdekodierer an die Alu den Funktionscode für eine Intaddition geben, weil hier die Alu den aktuellen PC mit dem Immediateoperand addieren muss.
 2. Bei Storebefehlen muss der Instruktionsdekodierer die Bits im Befehl für das Zielregister statt an Zielregister an Quellregister2 weitergeben. Denn der Storebefehl braucht eigentlich zwei Quellregister. Eins, das die Adresse, an die gespeichert wird anzugeben (Quellregister1), und eins, um die Daten, die gespeichert werden sollen, anzugeben (Quellregister2).
+
+## Register
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| QuellRegister1[5:0]| Eingang | Instruktionsdekodierer | Das erste Quellregister der Instruktion |
+| QuellRegister2[5:0]| Eingang | Instruktionsdekodierer | Das zweite Quellregister der Instruktion |
+| ZielDaten[31:0]    | Eingang | MultiplexerZielDaten | Die Daten, die in das Zielregister geschrieben werden sollen |
+| ZielRegister[5:0]  | Eingang | Instruktionsdekodierer | Das Zielregister der Instruktion |
+| Schreibsignal      | Eingang | Steuerung| Falls hoch, wird ZielDaten[31:0] in das Zielregister geschrieben |
+| Clock              | Eingang | EXTERN | Der Taktgeber für den Prozessor |
+| Reset              | Eingang | EXTERN | Das Resetsignal für den Prozessor|
+| QuellDaten1[31:0]  | Ausgang | MultiplexerNeuerPC, <br> Nullprüfer, <br> MultiplexerAluDaten2 | Die Daten des Registers QuellRegister1 |
+| QuellDaten2[31:0]  | Ausgang | MultiplexerAluDaten, <br> EXTERN | Die Daten des Registers QuellRegister2 |
