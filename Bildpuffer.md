@@ -13,6 +13,11 @@
 | Clock_Ausgang              | Eingang | EXTERN | Der Taktgeber um mit dem Bildschirm zu kommunizieren |
 
 Der Bildpuffer hat die Aufgabe ein Bild mit den Maßen 160x120 mit 8 Bit Farbtiefe zu speichern und die Daten dem HDMI Transmitter bereitzustellen.
+
 Die 8 Bit sind aufgeteilt in RGB, wobei die Bits [7:5] den roten, [4:2] den grün, [1:0] den blauen Wert speichern. 
+
 Die Ausgabe der PixelData[7:0] passiert asynchron, weshalb Clock_Ausgang zurzeit nicht benutzt wird.
-Das Schreiben einer Farbe in den Bildpuffer passiert synchron mit Clock_Eingang und auch nur, wenn es innerhalb der Dimensionen des Bildes ist und das Schreibsignal gesetzt wurde.
+
+Das Schreiben einer Farbe in den Bildpuffer passiert synchron mit Clock_Eingang.
+
+Dafür muss die Addresse innerhalb der Dimension des Bildes und das Schreibsignal gesetzt sein.
