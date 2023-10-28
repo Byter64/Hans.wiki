@@ -76,4 +76,7 @@ Die Register speichern Daten, um diese möglichst schnell Befehlsübergreifend v
 | PCSprungSignal			| Ausgang | Programmzähler| Falls hoch, soll der PC überschrieben werden |
 
 
-Die Steuerung koordiniert die Module im Hans. Sie gibt Startsignale an die Module entsprechend der aktuellen Phase innerhalb eines Zyklus.
+Die Steuerung koordiniert die Module im Hans. Sie gibt zur passenden Zeit Startsignale an die anderen Module. Intern ist die Steuerung einem Automaten (DEA) nachempfunden. Folgendes Diagramm zeigt die Zustände der Steuerung. ![Bild des Automaten der Steuerung](https://github.com/Byter64/Hans/blob/main/Artefakte/Steuerung_Automat.png)
+
+Zu beachten ist, dass der Zustand "Hilfszustand" nicht in der Steuerung existiert. Er existiert nur zur Übersichtlichkeit im Diagramm. Die Steuerung springt direkt von "ALU" zu einem der Writeback-Zustände, sobald ALUFertig hoch ist. Die Übergangssymbole entsprechen den Signalen, die hoch sein müssen, damit die Steuerung diesen Übergang vollzieht.
+
