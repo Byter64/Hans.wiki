@@ -80,3 +80,27 @@ Die Steuerung koordiniert die Module im Hans. Sie gibt zur passenden Zeit Starts
 
 Zu beachten ist, dass der Zustand "Hilfszustand" nicht in der Steuerung existiert. Er existiert nur zur Übersichtlichkeit im Diagramm. Die Steuerung springt direkt von "ALU" zu einem der Writeback-Zustände, sobald ALUFertig hoch ist. Die Übergangssymbole entsprechen den Signalen, die hoch sein müssen, damit die Steuerung diesen Übergang vollzieht.
 
+Eine Besonderheit hat die Steuerung: Bei einem JAL muss der erhöhte PC vor dem Writeback gespeichert werden, weil beim Writeback der PC überschrieben wird.
+
+# ALU
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| Daten1[31:0]       | Eingang | MultiplexerAluDaten2 | Der erste Operand |
+| Daten2[31:0]       | Eingang | MultiplexerAluDaten| Der zweite Operand |
+| FunktionsCode[5:0] | Eingang | Instruktionsdekodierer | Der Funktionscode. Bestimmt die Operation |
+| StartSignal        | Eingang | Steuerung | Falls hoch, fängt die ALU an zu rechnen |
+| Clock              | Eingang | EXTERN | Der Taktgeber des Prozessors |
+| Reset              | Eingang | EXTERN | Das Resetsignal des Prozessors |
+| HatFertigGerechnet | Ausgang | Steuerung | Falls hoch, ist die ALU fertig und das Ergebnis steht in Ergebnis[31:0] |
+| Ergebnis[31:0]     | Ausgang | MultiplexerNeuerPC, <br> MultiplexerZielDaten, <br> EXTERN| Das Ergebnis der letzten ausgeführten Rechnung |
+
+Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anliegenden Operation. Bei manchen Operationen, z.B. Not, wird nur der erste Operand benötigt. Unterschiedliche Operationen brauchen unterschiedlich lange, bis sie fertig sind. Hier ist eine Übersicht: 
+
+| Dauer <br> in Takten | Befehle |
+| :-                   | :- |
+| 1 | Add, Sub, Mul, Sl, Sr, Ce, Cne, Cg, Cge, Cl, Cle, Not, And, Or, Xor, Xnor |
+| 7 | Div, Add.s, Sub.s |
+| 9 | Mod, Mul.s |
+| 10 | Sqrt.s |
+| 16 | Sqrt |
+| 32 | Div.s |
