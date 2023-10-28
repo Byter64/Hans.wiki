@@ -104,3 +104,14 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 | 10 | Sqrt.s |
 | 16 | Sqrt |
 | 32 | Div.s |
+
+## Programmzähler (PC)
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| NeuerPC[25:0]     | Eingang | MultiplexerNeuerPC | Der neue PC, auf den der Programmzähler gesetzt werden soll|
+| SchreibSignal     | Eingang | Steuerung | Falls hoch, wird der Programmzähler mit NeuerPC[25:0] überschrieben |
+| TaktSignal        | Eingang | Steuerung | Falls hoch, wird der Programmzähler um eins erhöht|
+| Reset             | Eingang | EXTERN | Das Resetsignal des Prozessors |
+| AktuellerPC[25:0] | Ausgang | MultiplexerAluDaten2, <br> MultiplexerZielDaten, <br> EXTERN | Der aktuelle Wert des Programmzählers |
+
+Der Programmzähler verwaltet den Zeiger auf den aktuellen Befehl. Der Programmzähler erhöht seinen PC nach jedem fertig ausgeführten Befehl um eins. Falls ein Sprungbefehl ausgeführt wird, wird der PC mit dem Ziel des Sprungs überschrieben und anschließend um eins erhöht. Dadurch ergibt der Befehl `jmp -1` eine Endlosschleife.
