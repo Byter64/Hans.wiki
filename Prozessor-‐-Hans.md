@@ -82,7 +82,7 @@ Zu beachten ist, dass der Zustand "Hilfszustand" nicht in der Steuerung existier
 
 Eine Besonderheit hat die Steuerung: Bei einem JAL muss der erhöhte PC vor dem Writeback gespeichert werden, weil beim Writeback der PC überschrieben wird.
 
-# ALU
+## ALU
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
 | Daten1[31:0]       | Eingang | MultiplexerAluDaten2 | Der erste Operand |
