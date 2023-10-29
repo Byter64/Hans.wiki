@@ -79,7 +79,7 @@ Kürzelerklärung:
 | Cle     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0101 | Z := Q1 <= Q2 |
 | Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 1000 | Z := !Q1 |
 | And     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1001 | Z := Q1 & Q2|
-| Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1010 | Z := Q1 | Q2 |
+| Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1010 | Z := Q1 \| Q2 |
 | Xor     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1011 | Z := Q1 ^ Q2 |
 | Xnor    | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1100 | Z := !(Q1 ^ Q2) |
 | Add.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0000 | Zf := Qf1 + Qf2 |
@@ -101,7 +101,7 @@ Kürzelerklärung:
 | Cli     | I | 110100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 < IMO |
 | Clei    | I | 110101 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 <= IMO |
 | Andi    | I | 111001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 & IMO |
-| Ori     | I | 111010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 | IMO |
+| Ori     | I | 111010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 \| IMO |
 | Xori    | I | 111011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 ^ IMO |
 | Xnori   | I | 111100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := !(Q1 ^ IMO) |
 | Ld      | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
