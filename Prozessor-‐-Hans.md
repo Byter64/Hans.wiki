@@ -115,3 +115,40 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 | AktuellerPC[25:0] | Ausgang | MultiplexerAluDaten2, <br> MultiplexerZielDaten, <br> EXTERN | Der aktuelle Wert des Programmzählers |
 
 Der Programmzähler verwaltet den Zeiger auf den aktuellen Befehl. Der Programmzähler erhöht seinen PC nach jedem fertig ausgeführten Befehl um eins. Falls ein Sprungbefehl ausgeführt wird, wird der PC mit dem Ziel des Sprungs überschrieben und anschließend um eins erhöht. Dadurch ergibt der Befehl `jmp -1` eine Endlosschleife.
+
+## Multiplexer
+Multiplexer entscheiden zwischen Signalen anhand von Steuerungssignalen. Wir haben in unserem Entwurf insgesamt 4 explizite Multiplexer.
+
+### MultiplexerZielDaten
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| ALUErgebnis[31:0]  | Eingang | ALU | Das Ergebnis der ALU |
+| AktuellerPC[25:0]  | Eingang | Programmzähler | Der aktuelle PC |
+| LoadErgebnis[31:0] | Eingang | EXTERN | Daten, die von extern geladen worden sind |
+| JALBefehl          | Eingang | Instruktionsdekodierer | Falls hoch, ist der aktuelle Befehl ein JAL |
+| LoadBefehl         | Eingang | Instruktionsdekodierer| Falls hoch, ist der aktuelle Befehl ein Load |
+| ZielDaten[31:0]    | Ausgang | Register | Die Daten, die weitergegeben werden sollen: <br> Standard: ALUErgebnis <br> JALBefehl == 1: AktuellerPC <br> LoadBefehl == 1: LoadErgebnis |
+
+### MultiplexerAluDaten
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| RegisterDaten2[31:0]  | Eingang | Register | Daten aus Quellregister 2 |
+| Immediate[25:0]  | Eingang | Instruktionsdekodierer | Der Immediate des Befehls |
+| ImmediateAktiv | Eingang | Instruktionsdekodierer | Falls hoch, hat der aktuelle Befehl einen Immediate |
+| Daten2[31:0]    | Ausgang | ALU | Die Daten, die weitergegeben werden sollen: <br> Standard: RegisterDaten2 <br> ImmediateAktiv == 1: RegisterDaten|
+
+### MultiplexerAluDaten2
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| AktuellerPC[25:0]  | Programmzähler | ALU | Der aktuelle PC |
+| QuellDaten1[31:0]  | Register | Programmzähler | Daten aus Quellregister 2 |
+| RelativerSprungBefehl | Instruktionsdekodierer| Instruktionsdekodierer | Falls hoch, ist der aktuelle Befehl ein relativer Sprung|
+| Daten1[31:0]    | Ausgang | ALU | Die Daten, die weitergegeben werden sollen: <br> Standard: QuellDaten1 <br> RelativerSprungBefehl == 1: AktuellerPC|
+
+### MultiplexerNeuerPC
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| RelativerPC[31:0]  | Eingang | ALU | Der neue PC, falls es einen relativen Sprung gibt |
+| AbsoluterPC[31:0]  | Eingang | Register | der neue PC, falls es einen absoluten Sprung gibt |
+| IstAbsolut| Eingang | Instruktionsdekodierer | Falls hoch, ist der aktuelle Befehl ein absoluter Sprung|
+| NeuerPC[25:0]    | Ausgang | Programmzähler | Die Daten, die weitergegeben werden sollen: <br> Standard: RelativerPC <br> IstAbsolut== 1: AbsoluterPC|
