@@ -116,6 +116,14 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 
 Der Programmzähler verwaltet den Zeiger auf den aktuellen Befehl. Der Programmzähler erhöht seinen PC nach jedem fertig ausgeführten Befehl um eins. Falls ein Sprungbefehl ausgeführt wird, wird der PC mit dem Ziel des Sprungs überschrieben und anschließend um eins erhöht. Dadurch ergibt der Befehl `jmp -1` eine Endlosschleife.
 
+## Nullprüfer
+| Name | Richtung | Ursprung/Ziel | Beschreibung |
+| :-   | :-       | :-            | :-           |
+| Eingang[31:0] | Eingang | Register | Der Bitstring, der auf null geprüft werden soll |
+| Ergebnis | Ausgang | Steuerung | Das Ergebnis |
+
+Das unnötigste Modul, dass wir haben. Ergebnis = (Eingang == 0)
+
 ## Multiplexer
 Multiplexer entscheiden zwischen Signalen anhand von Steuerungssignalen. Wir haben in unserem Entwurf insgesamt 4 explizite Multiplexer.
 
