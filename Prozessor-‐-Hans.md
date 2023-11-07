@@ -8,6 +8,8 @@ Ein Zyklus ist die vollständige Ausführung eines Befehls.
 # Aufbau
 Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist der MIPS nachempfunden, allerdings stark vereinfacht (*und verschlechtert* <--noch entfernen). In den Modulen steht "EXTERN" dafür, dass das Ziel bzw. der Urpsrung dieses Signals ein Modul außerhalb des Prozessors ist.
 
+![](https://github.com/Byter64/Hans/blob/main/Artefakte/Prozessordiagramm.png?raw=true)
+
 ## Instruktionsdekodierer
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
