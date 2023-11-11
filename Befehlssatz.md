@@ -69,8 +69,8 @@ Kürzelerklärung:
 | Sqrt    | R | 000000 xxxxx xxxxx zzzzz zzzzz 00 0011 | Z := √Q1 |
 | Div     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0100 | Z := Q1 : Q2 |
 | Mod     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0101 | Z := Q1 mod Q2 |
-| Sla     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0110 | Z := Q1 * 2^(Q2) |
-| Sra     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0111 | Z := Q1 / 2^(Q2) |
+| Sla     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0110 | Z := Q1 · 2^(Q2) |
+| Sra     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0111 | Z := Q1 : 2^(Q2) |
 | Ce      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1000 | Z := Q1 == Q2 |
 | Cne     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1001 | Z := Q1 != Q2 |
 | Cg      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1010 | Z := Q1 > Q2 |
@@ -96,14 +96,14 @@ Kürzelerklärung:
 | Muli    | I | 100010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 · IMO |
 | Divi    | I | 100100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 : IMO |
 | Modi    | I | 100101 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 mod IMO |
-| Slai    | I | 100110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
-| Srai    | I | 100111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
+| Slai    | I | 100110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 · 2^(IMO) |
+| Srai    | I | 100111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 : 2^(IMO) |
 | Cei     | I | 101000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 == IMO |
 | Cnei    | I | 101001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 != IMO |
 | Cgi     | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 > IMO |
 | Cgei    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >= IMO |
-| Slli    | I | 101110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 < IMO |
-| Srli    | I | 101111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 <= IMO |
+| Slli    | I | 101110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
+| Srli    | I | 101111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
 | Andi    | I | 110001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 & IMO |
 | Ori     | I | 110010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 \| IMO |
 | Xori    | I | 110011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 ^ IMO |
@@ -114,6 +114,6 @@ Kürzelerklärung:
 | St.s    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Zf |
 | Jreg    | I | 101100 zzzzz xxxxx zzzzzzzzzzzzzzzz | PC := Q1 |
 | Bez     | I | 101101 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
-| Bnez    | I | 101110 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
+| Bnez    | I | 101110 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 != 0, dann PC := PC + IMO |
 | Jal     | I | 101111 xxxxx zzzzz xxxxxxxxxxxxxxxx | Z := PC, PC := PC + IMO|
 | Jmp     | J | 010000 xxxxxxxxxxxxxxxxxxxxxxxxxx   | PC := PC + IMO |
