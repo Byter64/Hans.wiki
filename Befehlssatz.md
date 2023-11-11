@@ -18,7 +18,7 @@ Der OP-Code für die ALU ( bzw. Funktionscode) besteht aus 6 Bits. Die obersten 
 | Bits [5:4] | Kategorie |
 | :-: | :-: |
 | 00 | Intarithmetik |
-| 01 | Intlogik |
+| 01 | Logik |
 | 10 | Floatarithmetik |
 | 11 | frei |
 
