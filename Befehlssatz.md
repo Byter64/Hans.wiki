@@ -69,45 +69,51 @@ Kürzelerklärung:
 | Sqrt    | R | 000000 xxxxx xxxxx zzzzz zzzzz 00 0011 | Z := √Q1 |
 | Div     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0100 | Z := Q1 : Q2 |
 | Mod     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0101 | Z := Q1 mod Q2 |
-| Sl      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0110 | Z := Q1 << Q2 (füllt mit 0 auf) |
-| Sr      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0111 | Z := Q1 >> Q2 (füllt mit 0 auf) |
-| Ce      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0000 | Z := Q1 == Q2 |
-| Cne     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0001 | Z := Q1 != Q2 |
-| Cg      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0010 | Z := Q1 > Q2 |
-| Cge     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0011 | Z := Q1 >= Q2 |
-| Cl      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0100 | Z := Q1 < Q2 |
-| Cle     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0101 | Z := Q1 <= Q2 |
-| Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 1000 | Z := !Q1 |
-| And     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1001 | Z := Q1 & Q2|
-| Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1010 | Z := Q1 \| Q2 |
-| Xor     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1011 | Z := Q1 ^ Q2 |
-| Xnor    | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 1100 | Z := !(Q1 ^ Q2) |
+| Sla     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0110 | Z := Q1 * 2^(Q2) |
+| Sra     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 0111 | Z := Q1 / 2^(Q2) |
+| Ce      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1000 | Z := Q1 == Q2 |
+| Cne     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1001 | Z := Q1 != Q2 |
+| Cg      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1010 | Z := Q1 > Q2 |
+| Cge     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1011 | Z := Q1 >= Q2 |
+| Sll     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1110 | Z := Q1 << Q2 |
+| Srl     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1111 | Z := Q1 >> Q2 |
+| Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 0000 | Z := !Q1 |
+| And     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0001 | Z := Q1 & Q2|
+| Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0010 | Z := Q1 \| Q2 |
+| Xor     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0011 | Z := Q1 ^ Q2 |
+| Xnor    | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0100 | Z := !(Q1 ^ Q2) |
 | Add.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0000 | Zf := Qf1 + Qf2 |
 | Sub.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0001 | Zf := Qf1 - Qf2 |
 | Mul.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0010 | Zf := Qf1 · Qf2 |
 | Squrt.s | R | 000000 xxxxx xxxxx zzzzz zzzzz 10 0011 | Zf := √Qf1 |
 | Div.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0100 | Zf := Qf1 : Qf2 |
+| Ce.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1000 | Z := Qf1 == Qf2 |
+| Cne.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1001 | Z := Qf1 != Qf2 |
+| Cg.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1010 | Z := Qf1 > Qf2 |
+| Cge.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1011 | Z := Qf1 >= Qf2 |
 | Addi    | I | 100000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 + IMO |
 | Subi    | I | 100001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 - IMO |
 | Muli    | I | 100010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 · IMO |
 | Divi    | I | 100100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 : IMO |
 | Modi    | I | 100101 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 mod IMO |
-| Sli     | I | 100110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
-| Sri     | I | 100111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
-| Cei     | I | 110000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 == IMO |
-| Cnei    | I | 110001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 != IMO |
-| Cgi     | I | 110010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 > IMO |
-| Cgei    | I | 110011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >= IMO |
-| Cli     | I | 110100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 < IMO |
-| Clei    | I | 110101 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 <= IMO |
-| Andi    | I | 111001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 & IMO |
-| Ori     | I | 111010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 \| IMO |
-| Xori    | I | 111011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 ^ IMO |
-| Xnori   | I | 111100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := !(Q1 ^ IMO) |
-| Ld      | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
-| Ld.s    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Zf := RAM[Q1 + IMO] |
-| St      | I | 101100 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Z |
-| Jreg    | I | 101101 zzzzz xxxxx zzzzzzzzzzzzzzzz | PC := Q1 |
-| Bez     | I | 101110 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
+| Slai    | I | 100110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
+| Srai    | I | 100111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
+| Cei     | I | 101000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 == IMO |
+| Cnei    | I | 101001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 != IMO |
+| Cgi     | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 > IMO |
+| Cgei    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >= IMO |
+| Slli    | I | 101110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 < IMO |
+| Srli    | I | 101111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 <= IMO |
+| Andi    | I | 110001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 & IMO |
+| Ori     | I | 110010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 \| IMO |
+| Xori    | I | 110011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 ^ IMO |
+| Xnori   | I | 110100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := !(Q1 ^ IMO) |
+| Ld      | I | 101000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
+| Ld.s    | I | 101001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Zf := RAM[Q1 + IMO] |
+| St      | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Z |
+| St.s    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Zf |
+| Jreg    | I | 101100 zzzzz xxxxx zzzzzzzzzzzzzzzz | PC := Q1 |
+| Bez     | I | 101101 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
+| Bnez    | I | 101110 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
 | Jal     | I | 101111 xxxxx zzzzz xxxxxxxxxxxxxxxx | Z := PC, PC := PC + IMO|
 | Jmp     | J | 010000 xxxxxxxxxxxxxxxxxxxxxxxxxx   | PC := PC + IMO |
