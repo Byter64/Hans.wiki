@@ -75,13 +75,13 @@ Kürzelerklärung:
 | Cne     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1001 | Z := Q1 != Q2 |
 | Cg      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1010 | Z := Q1 > Q2 |
 | Cge     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1011 | Z := Q1 >= Q2 |
-| Sll     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1110 | Z := Q1 << Q2 |
-| Srl     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1111 | Z := Q1 >> Q2 |
 | Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 0000 | Z := !Q1 |
 | And     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0001 | Z := Q1 & Q2|
 | Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0010 | Z := Q1 \| Q2 |
 | Xor     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0011 | Z := Q1 ^ Q2 |
 | Xnor    | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0100 | Z := !(Q1 ^ Q2) |
+| Sll     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0110 | Z := Q1 << Q2 |
+| Srl     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0111 | Z := Q1 >> Q2 |
 | Add.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0000 | Zf := Qf1 + Qf2 |
 | Sub.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0001 | Zf := Qf1 - Qf2 |
 | Mul.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0010 | Zf := Qf1 · Qf2 |
@@ -102,12 +102,12 @@ Kürzelerklärung:
 | Cnei    | I | 101001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 != IMO |
 | Cgi     | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 > IMO |
 | Cgei    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >= IMO |
-| Slli    | I | 101110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
-| Srli    | I | 101111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
 | Andi    | I | 110001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 & IMO |
 | Ori     | I | 110010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 \| IMO |
 | Xori    | I | 110011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 ^ IMO |
 | Xnori   | I | 110100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := !(Q1 ^ IMO) |
+| Slli    | I | 110110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
+| Srli    | I | 110111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
 | Ld      | I | 101000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
 | Ld.s    | I | 101001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Zf := RAM[Q1 + IMO] |
 | St      | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Z |
