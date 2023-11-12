@@ -87,10 +87,10 @@ Kürzelerklärung:
 | Mul.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0010 | Zf := Qf1 · Qf2 |
 | Squrt.s | R | 000000 xxxxx xxxxx zzzzz zzzzz 10 0011 | Zf := √Qf1 |
 | Div.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 0100 | Zf := Qf1 : Qf2 |
-| Ce.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1000 | Z := Qf1 == Qf2 |
-| Cne.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1001 | Z := Qf1 != Qf2 |
-| Cg.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1010 | Z := Qf1 > Qf2 |
-| Cge.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1011 | Z := Qf1 >= Qf2 |
+| Ce.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1000 | Z := Qf1 == Qf2 |
+| Cne.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1001 | Z := Qf1 != Qf2 |
+| Cg.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1010 | Z := Qf1 > Qf2 |
+| Cge.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1011 | Z := Qf1 >= Qf2 |
 | Addi    | I | 100000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 + IMO |
 | Subi    | I | 100001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 - IMO |
 | Muli    | I | 100010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 · IMO |
