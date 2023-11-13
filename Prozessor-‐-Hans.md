@@ -30,7 +30,7 @@ Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist
 | UnbedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der ohne Bedingung springt |
 | BedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der bei erfüllter Bedingung springt |
 | AbsoluterSprung | Ausgang | MultiplexerAluDaten2 | Falls hoch, ist der Befehl ein Sprungbefehl, der den PC setzt |
-| BranchEquals | Ausgang | TODO | Unterscheidet zwischen BEZ (1) und BNEZ (0)|
+| Sprungbedingung | Ausgang | TODO | Unterscheidet zwischen BEZ (1) und BNEZ (0)|
 
 Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, dass er für die restlichen Module alle relevanten Informationen möglichst direkt zur Verfügung stellt. Daraus ergeben sich ein paar Besonderheiten:
 1. Bei relativen Sprungbefehlen muss der Instruktionsdekodierer an die Alu den Funktionscode für eine Intaddition geben, weil hier die Alu den aktuellen PC mit dem Immediateoperand addieren muss.
