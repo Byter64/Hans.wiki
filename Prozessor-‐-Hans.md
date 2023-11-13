@@ -21,16 +21,16 @@ Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist
 | QuellRegister2[5:0] | Ausgang | Register | Das zweite Quellregister der Instruktion |
 | ZielRegister[5:0] | Ausgang | Register | Das Zielregister der Instruktion |
 | IDaten[25:0] | Ausgang | MultiplexerAluDaten | Der Immediateoperand der Instruktion |
-| KleinerImmediateAktiv | Ausgang| MultiplexerAluDaten | Falls hoch, hat die Instruktion einen 16-Bit Immediateoperand |
-| GrosserImmediateAktiv | Ausgang| MultiplexerAluDaten | Falls hoch, hat die Instruktion einen 26-Bit Immediateoperand |
+| ImmediateAktiv | Ausgang| MultiplexerAluDaten | Falls hoch, hat die Instruktion einen 26- oder 16-Bit Immediateoperand |
 | FunktionsCode[5:0] | Ausgang | ALU | Der Funktinscode für die Alu |
 | JALBefehl | Ausgang | MultiplexerZielDaten, <br> Steuerung  | Falls hoch, ist der Befehl ein JAL |
 | RelativerSprung | Ausgang | MultiplexerZielDaten| Falls hoch, ist der Befehl ein Sprungbefehl, der relativ zum PC springt |
-| LoadBefehl | Ausgang | MultiplexerZielDaten, <br> Steuerung | Falls hoch, ist der Befehl ein Load |
-| StoreBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Store |
+| LoadBefehl | Ausgang | MultiplexerZielDaten, <br> Steuerung | Falls hoch, ist der Befehl ein Load(S) |
+| StoreBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Store(S) |
 | UnbedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der ohne Bedingung springt |
 | BedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der bei erfüllter Bedingung springt |
 | AbsoluterSprung | Ausgang | MultiplexerAluDaten2 | Falls hoch, ist der Befehl ein Sprungbefehl, der den PC setzt |
+| BranchEquals | Ausgang | TODO | Unterscheidet zwischen BEZ (1) und BNEZ (0)|
 
 Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, dass er für die restlichen Module alle relevanten Informationen möglichst direkt zur Verfügung stellt. Daraus ergeben sich ein paar Besonderheiten:
 1. Bei relativen Sprungbefehlen muss der Instruktionsdekodierer an die Alu den Funktionscode für eine Intaddition geben, weil hier die Alu den aktuellen PC mit dem Immediateoperand addieren muss.
