@@ -30,7 +30,7 @@ Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist
 | UnbedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der ohne Bedingung springt |
 | BedingterSprungBefehl | Ausgang | Steuerung | Falls hoch, ist der Befehl ein Sprungbefehl, der bei erfüllter Bedingung springt |
 | AbsoluterSprung | Ausgang | MultiplexerAluDaten2 | Falls hoch, ist der Befehl ein Sprungbefehl, der den PC setzt |
-| Sprungbedingung | Ausgang | TODO | Unterscheidet zwischen BEZ (1) und BNEZ (0)|
+| Sprungbedingung | Ausgang | Bedingungsprüfer | Falls hoch, ist der Befehl ein Bez |
 
 Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, dass er für die restlichen Module alle relevanten Informationen möglichst direkt zur Verfügung stellt. Daraus ergeben sich ein paar Besonderheiten:
 1. Bei relativen Sprungbefehlen muss der Instruktionsdekodierer an die Alu den Funktionscode für eine Intaddition geben, weil hier die Alu den aktuellen PC mit dem Immediateoperand addieren muss.
@@ -62,7 +62,7 @@ Die Register speichern Daten, um diese möglichst schnell Befehlsübergreifend v
 | JALBefehl				| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein JAL |
 | UnbedingterSprungBefehl	| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein unbedingter Sprung |
 | BedingterSprungBefehl	| Eingang | Steuerung| Falls hoch, ist der aktuelle Befehl ein bedingter Sprung |
-| Bedingung				| Eingang | Nullprüfer | Falls hoch, ist die Bedingung für bedingte Sprünge erfüllt |
+| Bedingung				| Eingang | Bedingungsprüfer | Falls hoch, ist die Bedingung für bedingte Sprünge erfüllt |
 | ALUFertig				| Eingang | Alu | Falls hoch, ist das Ergebnis von der ALU bereit |
 | DatenGeladen				| Eingang | EXTERN | Falls hoch, sind externe Daten bereit |
 | DatenGespeichert			| Eingang | EXTERN | Falls hoch, sind externe Daten gespeichert |
@@ -74,7 +74,7 @@ Die Register speichern Daten, um diese möglichst schnell Befehlsübergreifend v
 | RegisterSchreibSignal			| Ausgang | Register | Falls hoch, soll Zieldaten in das Zielregister geschrieben werden |
 | LoadDatenSignal			| Ausgang | EXTERN | Falls hoch, soll von extern Daten geladen werden |
 | StoreDatenSignal			| Ausgang | EXTERN | Falls hoch, soll nach extern Daten gespeichert werden |
-| PCSignal					| Ausgang | Programmzähler | Falls hoch, soll der PC aktualisiert werden |
+| PCSignal				| Ausgang | Programmzähler | Falls hoch, soll der PC aktualisiert werden |
 | PCSprungSignal			| Ausgang | Programmzähler| Falls hoch, soll der PC überschrieben werden |
 
 
@@ -118,10 +118,11 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 
 Der Programmzähler verwaltet den Zeiger auf den aktuellen Befehl. Der Programmzähler erhöht seinen PC nach jedem fertig ausgeführten Befehl um eins. Falls ein Sprungbefehl ausgeführt wird, wird der PC mit dem Ziel des Sprungs überschrieben und anschließend um eins erhöht. Dadurch ergibt der Befehl `jmp -1` eine Endlosschleife.
 
-## Nullprüfer
+## Bedingungsprüfer
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
 | Eingang[31:0] | Eingang | Register | Der Bitstring, der auf null geprüft werden soll |
+| GleichNullPruefen | Eingang | Instruktionsdekodierer | Falls hoch, ist Ergebnis := Eingang[31:0] == 0, <br> ansonsten Ergebnis := Eingang[31:0] != 0 |
 | Ergebnis | Ausgang | Steuerung | Das Ergebnis |
 
 Das unnötigste Modul, dass wir haben. Ergebnis = (Eingang == 0)
