@@ -108,12 +108,12 @@ Kürzelerklärung:
 | Xnori   | I | 110100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := !(Q1 ^ IMO) |
 | Slli    | I | 110110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
 | Srli    | I | 110111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
-| Ld      | I | 101000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
-| Ld.s    | I | 101001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Zf := RAM[Q1 + IMO] |
-| St      | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Z |
-| St.s    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Zf |
-| Jreg    | I | 101100 zzzzz xxxxx zzzzzzzzzzzzzzzz | PC := Q1 |
-| Bez     | I | 101101 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
-| Bnez    | I | 101110 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 != 0, dann PC := PC + IMO |
-| Jal     | I | 101111 xxxxx zzzzz xxxxxxxxxxxxxxxx | Z := PC, PC := PC + IMO|
+| Ld      | I | 111000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
+| Ld.s    | I | 111001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Zf := RAM[Q1 + IMO] |
+| St      | I | 111010 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Z |
+| St.s    | I | 111011 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Zf |
+| Jreg    | I | 111100 zzzzz xxxxx zzzzzzzzzzzzzzzz | PC := Q1 |
+| Bez     | I | 111101 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
+| Bnez    | I | 111110 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 != 0, dann PC := PC + IMO |
+| Jal     | I | 111111 xxxxx zzzzz xxxxxxxxxxxxxxxx | Z := PC, PC := PC + IMO|
 | Jmp     | J | 010000 xxxxxxxxxxxxxxxxxxxxxxxxxx   | PC := PC + IMO |
