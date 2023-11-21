@@ -2,16 +2,18 @@
 
 ## Bild
 
-Das Programm nimmt eine Bild entgegen welches im [Bildgenerator](../blob/main/BildGenerator) ist und "picture.png" benannt ist.
-Als Ausgabe gibt es eine picture.mem Datei, welche in verilog eingelesen werden kann.
+Das Programm nimmt ein Bild entgegen, welches im [Ordner "Bildgenerator"](../blob/main/BildGenerator) ist und "picture.png" benannt ist.
+Der Bildgenerator gibt eine Datei "picture.mem" aus, welche in Verilog eingelesen werden kann ([siehe Speicher einlesen](https://github.com/Byter64/Hans/wiki/Bildgenerator-%E2%80%90-TBD#speicher-einlesen)).
 
 ## Programm
 
-Das Java Programm findet man unter dem [BildzuBild](../blob/main/BildGenerator/BildzuBildBild) Ordner und kann einfach durch InteliJ verändert werden.
-Das Programm nimmt ein Bild entgegen und wandelt es in 8-Bit Farbtiefe in ein Speicherformat um, sodass man Register leichter beschreiben kann.
+Das Java Programm ist im Ordner [BildzuBild](../blob/main/BildGenerator/BildzuBildBild).
 
 ## Speicher einlesen
 
-Um Speicherzellen in Verilog zu beschreiben ist der readmemb("Datei", Register) Befehl benötigt. Damit kann aus einer mem (oder txt ,nicht getestet) Datei Register leicht beschreiben. In der 
-[HDMIBildpufferTest.v](../blob/main/Hardwareentwurf/FPGATests/HDMIBildpufferTest.v) wird die [picture.mem](../blob/main/Hardwareentwurf/FPGATests/picture.mem) Datei im 
-[FPGATests](../blob/main/Hardwareentwurf/FPGATests) Ordner eingelesen. So muss man wenn man die picture.mem Datei erstellt hat, sie in den FPGATests Ordner verschieben. 
+Um Speicherzellen in Verilog zu beschreiben wird der readmemb("Datei", Register) Befehl benötigt. Damit können aus einer ".mem"-Datei Register leichter beschrieben werden.
+In der Datei "
+[HDMIBildpufferTest.v](../blob/main/Hardwareentwurf/FPGATests/HDMIBildpufferTest.v) wird die [picture.mem](../blob/main/Hardwareentwurf/FPGATests/picture.mem) "im Ordner 
+[FPGATests](../blob/main/Hardwareentwurf/FPGATests) eingelesen. 
+
+Die Ausgabedatei "picture.mem" muss darauf in den Ordner FPGATests verschoben werden. 
