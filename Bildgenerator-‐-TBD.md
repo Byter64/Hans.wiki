@@ -14,6 +14,6 @@ Das Java Programm ist im Ordner ["BildzuBild"](../blob/main/BildGenerator/Bildzu
 Um Speicherzellen in Verilog zu beschreiben wird der readmemb("Datei", Register) Befehl benötigt. Damit können aus einer ".mem"-Datei Register leichter beschrieben werden.
 In der Datei
 ["HDMIBildpufferTest.v"](../blob/main/Hardwareentwurf/FPGATests/HDMIBildpufferTest.v) wird die ["picture.mem"](../blob/main/Hardwareentwurf/FPGATests/picture.mem) im Ordner 
-[FPGATests](../blob/main/Hardwareentwurf/FPGATests) eingelesen. 
+["FPGATests"](../blob/main/Hardwareentwurf/FPGATests) eingelesen. 
 
 Die Ausgabedatei "picture.mem" muss darauf in den Ordner FPGATests verschoben werden. 
