@@ -3,7 +3,7 @@
 ## Bild
 
 Das Programm nimmt ein Bild entgegen, welches im Ordner "[Bildgenerator](../blob/main/BildGenerator)" ist und "picture.png" benannt ist.
-Der Bildgenerator gibt eine Datei "picture.mem" aus, welche in Verilog eingelesen werden kann siehe  ([Speicher einlesen](https://github.com/Byter64/Hans/wiki/Bildgenerator-%E2%80%90-TBD#speicher-einlesen)).
+Der Bildgenerator gibt eine Datei "picture.mem" aus, welche in Verilog eingelesen werden kann (siehe [Speicher einlesen](https://github.com/Byter64/Hans/wiki/Bildgenerator-%E2%80%90-TBD#speicher-einlesen)).
 
 ## Programm
 
