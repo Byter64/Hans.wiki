@@ -59,3 +59,5 @@ Die Datei "[ulx3s_v20.lpf](https://github.com/ulx3s/blink/blob/main/ulx3s_v20.lp
     b. In Flash laden: ```fujprog -j flash ulx3s.bit```
 
 Wichtig: Die Datei "ulx3s_v20.lpf" muss im Ordner liegen, in dem nextpnr ausgeführt wird.
+
+```TEXT BEARBEITET DURCH CHATGPT``` 
