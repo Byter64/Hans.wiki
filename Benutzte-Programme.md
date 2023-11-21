@@ -2,11 +2,11 @@
 
 ## Visual Studio Code
 
-[Visual Studio Code](https://code.visualstudio.com/) eignet sich hervorragend zum Verfassen von Verilog-Code und bietet Erweiterungen, die die Syntax effektiv hervorheben.
+[Visual Studio Code](https://code.visualstudio.com/) eignet sich zum Verfassen von Verilog-Code und bietet Erweiterungen, die die Syntax hervorheben.
 
 ## IceStudio
 
-[Icestudio](https://icestudio.io/) ist eine grafische Entwicklungsumgebung für die FPGA-Programmierung, die auch den ULX3S unterstützt. Icestudio ermöglicht das schnelle Erstellen von Schaltplänen und kann Verilog-Bausteine generieren.
+[Icestudio](https://icestudio.io/) ist eine grafische Entwicklungsumgebung für die FPGA-Programmierung, die auch den ULX3S unterstützt. Icestudio ermöglicht das Erstellen von Schaltplänen und kann Verilog-Bausteine generieren.
 
 # Simulation
 
@@ -15,16 +15,15 @@ Nachdem ein Modul mit Testbench geschrieben wurde, ist die Simulation ein wesent
 ## Icarus Verilog
 
 [Iverilog](https://github.com/steveicarus/iverilog) ist ein Simulationsprogramm für Schaltungen. Das Programm kann von GitHub heruntergeladen und selbst kompiliert oder eine bereits kompilierte Version von [dieser Quelle](https://bleyer.org/icarus/) bezogen werden.
-Um eine Testbench zu simulieren, wechselt man in der Kommandozeile in das Verzeichnis der Testbench und gibt den Befehl ein:
- ```iverilog Dateiname.v```
-Dadurch wird die Datei "a.out" erzeugt, welche die Simulation repräsentiert. Anschließend führt man den Befehl aus:
+Die Simulation einer Testbench erfolgt durch Navigieren in das Testbench-Verzeichnis und die Eingabe des Befehls ```iverilog Dateiname.v``` in der Kommandozeile.
+Dadurch wird die Datei "a.out" erzeugt, welche die Simulation repräsentiert. Durch den Befehl:
 ```vvp a.out```
-um die Simulation zu starten. Falls "print"-Befehle im Verilog-Code verwendet wurden, werden die entsprechenden Ausgaben nun in der Konsole angezeigt.
+wird die Simulation gestartet. Falls "print"-Befehle im Verilog-Code verwendet wurden, werden die entsprechenden Ausgaben nun in der Konsole angezeigt.
 
 ## GTKWave
-[GTKWave](https://gtkwave.sourceforge.net/) ist ein leistungsstarkes Werkzeug zur Analyse und Visualisierung von Simulationsergebnissen. Nachdem die Simulation mit Icarus Verilog abgeschlossen ist, kann man GTKWave verwenden, um die Ergebnisse grafisch darzustellen. Hierzu gibt man den Befehl ein: 
+[GTKWave](https://gtkwave.sourceforge.net/) ist ein Werkzeug zur Analyse und Visualisierung von Simulationsergebnissen. Nachdem die Simulation mit Icarus Verilog abgeschlossen ist, kann GTKWave die Ergebnisse grafisch darstellen. Hierzu wird der Befehl benötigt: 
 ```gtkwave dump.vcd```
-oder öffnet die Datei über GTKWave. Man kann dann Wellenformen, Signale und andere relevante Informationen analysieren und visualisieren, was besonders hilfreich bei der Fehlersuche und Optimierung von Schaltungen ist.
+oder die Datei über GTKWave geöffnet. Wellenformen, Signale und andere relevante Informationen können dadurch analysiert und visualisiert werden.
 
 # FPGA-Entwicklung
 ## Yosys
@@ -37,7 +36,7 @@ Die [OSS-CAD-Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases) bie
 
 ## ulx3s_v20.lpf
 
-Die Datei "[ulx3s_v20.lpf](https://github.com/ulx3s/blink/blob/main/ulx3s_v20.lpf)" ist eine Constraint-Datei, die speziell für das ULX3S FPGA-Board entwickelt wurde. Constraint-Dateien definieren die physikalischen und elektrischen Eigenschaften der Ziel-Hardware, wie Pin-Mappings und Timing-Informationen. Die Anpassung dieser Datei ist entscheidend, um sicherzustellen, dass der entwickelte FPGA-Code optimal auf dem ULX3S-Board implementiert wird. Durch Modifikationen in dieser Constraint-Datei kann man die Zuordnung von Signalen zu bestimmten Pins steuern und sicherstellen, dass das Design den Hardwareanforderungen entspricht.
+Die Datei "[ulx3s_v20.lpf](https://github.com/ulx3s/blink/blob/main/ulx3s_v20.lpf)" ist eine Constraint-Datei, die speziell für das ULX3S FPGA-Board entwickelt wurde. Constraint-Dateien definieren die physikalischen und elektrischen Eigenschaften der Ziel-Hardware, wie Pin-Mappings und Timing-Informationen. Die Anpassung dieser Datei ist entscheidend, um sicherzustellen, dass der entwickelte FPGA-Code optimal auf dem ULX3S-Board implementiert wird.
 
 ## Laden von Verilog-Projekten auf ULX3S
 
