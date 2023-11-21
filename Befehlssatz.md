@@ -76,7 +76,11 @@ Kürzelerklärung:
 | Ce      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1000 | Z := Q1 == Q2 |
 | Cne     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1001 | Z := Q1 != Q2 |
 | Cg      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1010 | Z := Q1 > Q2 |
-| Cge     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1011 | Z := Q1 >= Q2 |
+| Cl      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1011 | Z := Q1 < Q2 |
+| Cgu     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1100 | Z := Q1 > Q2 <br>(Hinweis: Q1 und Q2 werden als <br>vorzeichenlose Ganzzahlen interpretiert)|
+| Clu     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1101 | Z := Q1 < Q2 <br>(Hinweis: Q1 und Q2 werden als <br>vorzeichenlose Ganzzahlen interpretiert)|
+| UIToF   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1110 | Zf := (float)Q1 <br>(Hinweis: Q1 wird als <br>vorzeichenlose Ganzzahl interpretiert)|
+| IToF    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1111 | Zf := (float)Q1 |
 | Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 0000 | Z := !Q1 |
 | And     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0001 | Z := Q1 & Q2|
 | Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0010 | Z := Q1 \| Q2 |
@@ -92,7 +96,9 @@ Kürzelerklärung:
 | Ce.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1000 | Z := Qf1 == Qf2 |
 | Cne.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1001 | Z := Qf1 != Qf2 |
 | Cg.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1010 | Z := Qf1 > Qf2 |
-| Cge.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1011 | Z := Qf1 >= Qf2 |
+| Cl.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1011 | Z := Qf1 < Qf2 |
+| FToUI   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1110 | Z := (unsigned int)Qf1 |
+| FToI    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1111 | Z := (int)Qf1 |
 | Addi    | I | 100000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 + IMO |
 | Subi    | I | 100001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 - IMO |
 | Muli    | I | 100010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 · IMO |
@@ -103,17 +109,20 @@ Kürzelerklärung:
 | Cei     | I | 101000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 == IMO |
 | Cnei    | I | 101001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 != IMO |
 | Cgi     | I | 101010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 > IMO |
-| Cgei    | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >= IMO |
+| Cli     | I | 101011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 < IMO |
+| Cgui    | I | 101100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 > IMO <br>(Hinweis: Q1 wird als <br>vorzeichenlose Ganzzahl interpretiert)|
+| Clui    | I | 101101 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 < IMO <br>(Hinweis: Q1 wird als <br>vorzeichenlose Ganzzahl interpretiert)|
+| Addis   | I | 110000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 + (IMO << 16) |
 | Andi    | I | 110001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 & IMO |
 | Ori     | I | 110010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 \| IMO |
 | Xori    | I | 110011 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 ^ IMO |
 | Xnori   | I | 110100 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := !(Q1 ^ IMO) |
 | Slli    | I | 110110 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 << IMO |
 | Srli    | I | 110111 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 >> IMO |
-| Ld      | I | 111000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
-| Ld.s    | I | 111001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Zf := RAM[Q1 + IMO] |
-| St      | I | 111010 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Z |
-| St.s    | I | 111011 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Zf |
+| Load    | I | 111000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := RAM[Q1 + IMO] |
+| Load.s  | I | 111001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Zf := RAM[Q1 + IMO] |
+| Store   | I | 111010 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Z |
+| Store.s | I | 111011 xxxxx xxxxx xxxxxxxxxxxxxxxx | RAM[Q1 + IMO] := Zf |
 | Jreg    | I | 111100 zzzzz xxxxx zzzzzzzzzzzzzzzz | PC := Q1 |
 | Bez     | I | 111101 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 == 0, dann PC := PC + IMO |
 | Bnez    | I | 111110 zzzzz xxxxx xxxxxxxxxxxxxxxx | Falls Q1 != 0, dann PC := PC + IMO |
