@@ -20,7 +20,7 @@ Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist
 | QuellRegister1[5:0] | Ausgang | Register | Das erste Quellregister der Instruktion |
 | QuellRegister2[5:0] | Ausgang | Register | Das zweite Quellregister der Instruktion |
 | ZielRegister[5:0] | Ausgang | Register | Das Zielregister der Instruktion |
-| IDaten[25:0] | Ausgang | MultiplexerAluDaten | Der Immediateoperand der Instruktion |
+| IDaten[31:0] | Ausgang | MultiplexerAluDaten | Der Immediateoperand der Instruktion |
 | ImmediateAktiv | Ausgang| MultiplexerAluDaten | Falls hoch, hat die Instruktion einen 26- oder 16-Bit Immediateoperand |
 | FunktionsCode[5:0] | Ausgang | ALU | Der Funktinscode für die Alu |
 | JALBefehl | Ausgang | MultiplexerZielDaten, <br> Steuerung  | Falls hoch, ist der Befehl ein JAL |
@@ -35,6 +35,7 @@ Hans besteht aus fünf Hauptmodule und ein paar Hilfsmodule. Der Befehlssatz ist
 Der Instruktionsdekodierer dekodiert den ihm gegebenen Befehl. Das bedeutet, dass er für die restlichen Module alle relevanten Informationen möglichst direkt zur Verfügung stellt. Daraus ergeben sich ein paar Besonderheiten:
 1. Bei relativen Sprungbefehlen muss der Instruktionsdekodierer an die Alu den Funktionscode für eine Intaddition geben, weil hier die Alu den aktuellen PC mit dem Immediateoperand addieren muss.
 2. Bei Storebefehlen muss der Instruktionsdekodierer die Bits im Befehl für das Zielregister statt an Zielregister an Quellregister2 weitergeben. Denn der Storebefehl braucht eigentlich zwei Quellregister. Eins, das die Adresse, an die gespeichert wird anzugeben (Quellregister1), und eins, um die Daten, die gespeichert werden sollen, anzugeben (Quellregister2).
+3. Beim Addis-Befehl spiegelt der Opcode ((1)10000) nicht den Funktionscode (Addieren: (0)00000) wider. Hier muss der Instruktionsdekodierer, den Funktionscode fürs addieren explizit setzen.
 
 ## Register
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
@@ -151,7 +152,7 @@ Multiplexer entscheiden zwischen Signalen anhand von Steuerungssignalen. Wir hab
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
 | RegisterDaten2[31:0]  | Eingang | Register | Daten aus Quellregister 2 |
-| Immediate[25:0]  | Eingang | Instruktionsdekodierer | Der Immediate des Befehls |
+| Immediate[31:0]  | Eingang | Instruktionsdekodierer | Der Immediate des Befehls |
 | ImmediateAktiv | Eingang | Instruktionsdekodierer | Falls hoch, hat der aktuelle Befehl einen Immediate |
 | Daten2[31:0]    | Ausgang | ALU | Die Daten, die weitergegeben werden sollen: <br> Standard: RegisterDaten2 <br> ImmediateAktiv == 1: RegisterDaten|
 
