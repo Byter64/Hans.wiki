@@ -100,8 +100,10 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 
 | Dauer <br> in Takten | Befehle |
 | :-                   | :- |
-| 1 | Add, Sub, Mul, Sla, Sra, Ce, Cne, Cg, Cge, Not, And, Or, Xor, Xnor, Sll, Srl, Ce.s, Cne.s |
-| 7 | Div, Add.s, Sub.s, Cg.s, Cge.s |
+| 1 | Add, Sub, Mul, Sla, Sra, Ce, Cne, Cg, Cl, Cgu, Clu, Not, And, Or, Xor, Xnor, Sll, Srl, Ce.s, Cne.s, FToUI |
+| 2 | FToI |
+| 5 | IToF, UIToF |
+| 7 | Div, Add.s, Sub.s, Cg.s, Cl.s |
 | 9 | Mod, Mul.s |
 | 10 | Sqrt.s |
 | 16 | Sqrt |
