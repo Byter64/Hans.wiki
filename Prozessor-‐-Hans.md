@@ -109,6 +109,11 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 | 16 | Sqrt |
 | 32 | Div.s |
 
+Quellen von nicht selber geschriebenen Modulen:
+- Alle Float Module: [Verilog Math](https://github.com/dawsonjon/verilog-math)
+- Int Division und Modulo: [Goldschmidt Integer Divider - Parallel](https://github.com/jg-fossh/Goldschmidt_Integer_Divider_Parallel)
+- Int Quadratwurzel: [Synthesizable clocked square-root](https://verilogcodes.blogspot.com/2020/12/synthesizable-clocked-square-root.html)
+
 ## Programmzähler (PC)
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
