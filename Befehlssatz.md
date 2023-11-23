@@ -79,8 +79,8 @@ Kürzelerklärung:
 | Cl      | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1011 | Z := Q1 < Q2 |
 | Cgu     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1100 | Z := Q1 > Q2 <br>(Hinweis: Q1 und Q2 werden als <br>vorzeichenlose Ganzzahlen interpretiert)|
 | Clu     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1101 | Z := Q1 < Q2 <br>(Hinweis: Q1 und Q2 werden als <br>vorzeichenlose Ganzzahlen interpretiert)|
-| UIToF   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1110 | Zf := (float)Q1 <br>(Hinweis: Q1 wird als <br>vorzeichenlose Ganzzahl interpretiert)|
-| IToF    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1111 | Zf := (float)Q1 |
+| IToF    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1110 | Zf := (float)Q1 |
+| UIToF   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1111 | Zf := (float)Q1 <br>(Hinweis: Q1 wird als <br>vorzeichenlose Ganzzahl interpretiert)|
 | Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 0000 | Z := !Q1 |
 | And     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0001 | Z := Q1 & Q2|
 | Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0010 | Z := Q1 \| Q2 |
@@ -97,8 +97,8 @@ Kürzelerklärung:
 | Cne.s   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1001 | Z := Qf1 != Qf2 |
 | Cg.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1010 | Z := Qf1 > Qf2 |
 | Cl.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1011 | Z := Qf1 < Qf2 |
-| FToUI   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1110 | Z := (unsigned int)Qf1 |
-| FToI    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1111 | Z := (int)Qf1 |
+| FToI    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1110 | Z := (int)Qf1 |
+| FToUI   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1111 | Z := (unsigned int)Qf1 |
 | Addi    | I | 100000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 + IMO |
 | Subi    | I | 100001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 - IMO |
 | Muli    | I | 100010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 · IMO |
