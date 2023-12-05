@@ -54,3 +54,5 @@ Der Cache liest die Daten des RAM-Blocks gegeben durch die Adresse in den dazuge
 - _next_ram_offset_ ist nicht 0: Der Block wurde noch nicht fertig gelesen. -> READ_START
 
 ### RETURN
+
+Falls Daten geschrieben werden sollen schreibt der Cache diese an die Adresse im Cache. Die Daten in der Adresse werden ausgegeben und im Zustand RETURN wird ProzessorDatenGelesen bzw. ProzessorDatenGeschrieben ausgegeben. Der Zustand wechselt direkt nach einem Takt wieder, aber die Daten bleiben weiter erhalten solange sich nicht die Adresse ändert. -> IDLE
