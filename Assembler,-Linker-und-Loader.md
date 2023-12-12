@@ -1,5 +1,5 @@
 Dieser Artikel beschreibt die Funktionsweise des Assemblers, des Linkers und des Loaders.
-Für die Programmiersprache siehe [Assemblersprache](https://github.com/Byter64/Hans/wiki/Assemblersprache).
+Für die Programmiersprache siehe [Assemblysprache](https://github.com/Byter64/Hans/wiki/Assemblysprache).
 
 # Assembler
 Der Assembler nimmt eine Textdatei und gibt eine Objektdatei-ähnliches Format aus, welches vom Linker weiterverarbeitet wird. 
