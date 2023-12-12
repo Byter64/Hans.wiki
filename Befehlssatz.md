@@ -1,4 +1,4 @@
-Diese Seite beschreibt den Befehlssatz, vom Hans. Er beinhaltet alle Befehle, für die Hans eingebaute Logik hat. Für den Befehlssatz, der Assemblyprogrammen(/-ierern) zur Verfügung steht, siehe *Seite muss noch geschrieben werden*.
+Diese Seite beschreibt den Befehlssatz, vom Hans. Er beinhaltet alle Befehle, für die Hans eingebaute Logik hat. Für den Befehlssatz, der Assemblyprogrammen(/-ierern) zur Verfügung steht, siehe [Assemblysprache](https://github.com/Byter64/Hans/wiki/Assemblysprache).
 
 # Aufbau
 Hans ist ein RISC (reduced instruction set computer). Alle Befehle sind 32-Bit lang. Das höchstwertige Bit ist immer links und hat Index 31. Das niedrigstwertige Bit ist immer rechts und hat Index 0. Die Befehle sind in drei Kategorien unterteilt, die durch Bits 31:30 bestimmt sind. Beim Immediateformat wird Bit 30 zusätzlich als 5. Bit für den Funktionscode benutzt.
