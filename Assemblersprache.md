@@ -1,1 +1,84 @@
-Dieser Artikel beschreibt die Assemblersprache für den Hans
+Dieser Artikel beschreibt die Assemblersprache für den Hans. Der Syntax richtet sich nach dem Standardsyntax von vasm, welches in der [Dokumentation für vasm](http://sun.hasenbraten.de/vasm/) beschrieben ist. Dieser Artikel fasst das Gröbste zusammen und gibt eine Liste mit allen unterstützten Assemblerbefehlen.
+
+# Syntax
+Die Großschreibung der Mnemoniks, einschließlich der Registernamen (z.B. R14, r14), ist irrelevant.
+Die Assemblersprache unterstützt:
+1. 32 Allgemeineregister. Diese werden mit einem vorangehenden 'R' und einer Nummer zwischen 0 und 31 angesprochen. "R0" hat die Besonderheit, dass es ein Nullregister ist. Das bedeutet, sein Wert ist immer 0, und alle Veränderungen am Wert des Nullregisters sind wirkungslos.
+2. 32 Gleitkommaregister. Diese werden mit einem vorangehenden 'F' und einer Nummer zwischen 0 und 31 angesprochen.
+2. Immediateoperanden. Alle Immediateoperanden sind vorzeichenbehaftet und haben, mit Ausnahme des Jmp-Befehls, einen Wertebereich von -2<sup>16</sup> bis 2<sup>16</sup>-1. Der Immediate beim Jmp-Befehl hat einen Wertebreich von -2<sup>26</sup> bis 2<sup>26</sup>-1.
+
+
+# Assemblerbefehle
+Die Mnemoniks für die Assemblersprache stimmen mit den "Kurznamen" der Befehle im [Befehlssatz](https://github.com/Byter64/Hans/wiki/Befehlssatz) überein, sofern das Mnemonik ein Äquivalent im Befehlssatz hat. Im Befehlssatz kann die Funktion eines Befehls nachgeschaut werden.
+
+Kurzerklärung:
+* **R**   Ein Allgmeinregister muss hier angegeben werden
+* **F**   Ein Gleitkommaregister muss hier angegeben werden
+* **I16**   Ein 16-Bit großer Immediateoperand muss hier angegeben werden
+* **I26**   Ein 26-Bit großer Immediateoperand muss hier angegeben werden
+
+| Mnemonik| Zieloperand | Quelloperand 1 | Quelloperand 2 |
+| :-| :-|
+| Add     | R | R | R |
+| Sub     | R | R | R |
+| Mul     | R | R | R |
+| Sqrt    | R | R |   |
+| Div     | R | R | R |
+| Mod     | R | R | R |
+| Sla     | R | R | R |
+| Sra     | R | R | R |
+| Ce      | R | R | R |
+| Cne     | R | R | R |
+| Cg      | R | R | R |
+| Cl      | R | R | R |
+| Cgu     | R | R | R |
+| Clu     | R | R | R |
+| IToF    | F | R |   |
+| UIToF   | F | R |   |
+| Not     | R | R |   |
+| And     | R | R | R |
+| Or      | R | R | R |
+| Xor     | R | R | R |
+| Xnor    | R | R | R |
+| Sll     | R | R | R |
+| Srl     | R | R | R |
+| Add.s   | F | F | F |
+| Sub.s   | F | F | F |
+| Mul.s   | F | F | F |
+| Squrt.s | F | F | F |
+| Div.s   | R | F | F |
+| Ce.s    | R | F | F |
+| Cne.s   | R | F | F |
+| Cg.s    | R | F | F |
+| Cl.s    | R | F | F |
+| FToI    | R | F |   |
+| FToUI   | R | F |   |
+| Addi    | R | R | I16 |
+| Subi    | R | R | I16 |
+| Muli    | R | R | I16 |
+| Divi    | R | R | I16 |
+| Modi    | R | R | I16 |
+| Slai    | R | R | I16 |
+| Srai    | R | R | I16 |
+| Cei     | R | R | I16 |
+| Cnei    | R | R | I16 |
+| Cgi     | R | R | I16 |
+| Cli     | R | R | I16 |
+| Cgui    | R | R | I16 |
+| Clui    | R | R | I16 |
+| Addis   | R | R | I16 |
+| Andi    | R | R | I16 |
+| Ori     | R | R | I16 |
+| Xori    | R | R | I16 |
+| Xnori   | R | R | I16 |
+| Slli    | R | R | I16 |
+| Srli    | R | R | I16 |
+| Load    | R | R | I16 |
+| Load.s  | F | R | I16 |
+| Store   | R | R | I16 |
+| Store.s | R | F | I16 |
+| Jreg    | R | R | I16 |
+| Bez     | R | R | I16 |
+| Bnez    | R | R | I16 |
+| Jal     | R | R | I16 |
+| Jmp     | R | R | I26 |
