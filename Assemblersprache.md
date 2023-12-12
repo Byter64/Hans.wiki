@@ -17,8 +17,8 @@ Kurzerklärung:
 * **I16**   Ein 16-Bit großer Immediateoperand muss hier angegeben werden
 * **I26**   Ein 26-Bit großer Immediateoperand muss hier angegeben werden
 
-| Mnemonik| Zieloperand | Quelloperand 1 | Quelloperand 2 |
-| :-| :-|
+| Mnemonik| Ziel | Quelle 1 | Quelle 2 |
+| :-| :-| :-| :-| 
 | Add     | R | R | R |
 | Sub     | R | R | R |
 | Mul     | R | R | R |
@@ -77,8 +77,8 @@ Kurzerklärung:
 | Load.s  | F | R | I16 |
 | Store   | R | R | I16 |
 | Store.s | R | F | I16 |
-| Jreg    | R | R | I16 |
-| Bez     | R | R | I16 |
-| Bnez    | R | R | I16 |
-| Jal     | R | R | I16 |
+| Jreg    |   | R | I16 |
+| Bez     |   | R | I16 |
+| Bnez    |   | R | I16 |
+| Jal     | R |   | I16 |
 | Jmp     | R | R | I26 |
