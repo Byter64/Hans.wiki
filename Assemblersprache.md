@@ -1,4 +1,4 @@
-Dieser Artikel beschreibt die Assemblersprache für den Hans. Der Syntax richtet sich nach dem Standardsyntax von vasm, welches in der [Dokumentation für vasm](http://sun.hasenbraten.de/vasm/) beschrieben ist. Dieser Artikel fasst das Gröbste zusammen und gibt eine Liste mit allen unterstützten Assemblerbefehlen.
+Dieser Artikel beschreibt die Assemblersprache für den Hans. Der Syntax richtet sich nach dem Standardsyntax von vasm, welches in der [Dokumentation für vasm](http://sun.hasenbraten.de/vasm/) beschrieben ist. Dort ist auch eine vollständige Liste mit allen Assembler-Anweisungen ("Directives"), die unterstützt werden. Dieser Artikel fasst das Grundlegendste vom Syntax zusammen und gibt eine Liste mit allen unterstützten Assemblerbefehlen.
 
 # Syntax
 Die Großschreibung der Mnemoniks, einschließlich der Registernamen (z.B. R14, r14), ist irrelevant.
@@ -7,6 +7,24 @@ Die Assemblersprache unterstützt:
 2. 32 Gleitkommaregister. Diese werden mit einem vorangehenden 'F' und einer Nummer zwischen 0 und 31 angesprochen.
 2. Immediateoperanden. Alle Immediateoperanden sind vorzeichenbehaftet und haben, mit Ausnahme des Jmp-Befehls, einen Wertebereich von -2<sup>16</sup> bis 2<sup>16</sup>-1. Der Immediate beim Jmp-Befehl hat einen Wertebreich von -2<sup>26</sup> bis 2<sup>26</sup>-1.
 
+## Beispiel
+Dieses Beispiel berechnet die Gaußsumme auf naive Weiße, indem alle Zahlen bis zur gewünschten Zahl aufaddiert werden.
+```asm
+.set Startwert, 15 #Erstelle eine Konstante mit dem Wert 15 und dem Namen Startwert
+
+#Initialisiere die benötigten Register
+Addi R2, R0, Startwert #Setze den Startwert
+Add R1, R0, R0         #Setze R1 auf 0
+
+Summieren:             #Erstelle ein Label, um später hierher zurückzuspringen
+Add R1, R1, R2         #Summiere auf
+Subi R2, R2, 1         #Reduziere den Zähler um eins
+Ce R3, R2, R0          #Vergleiche, ob der Zähler gleich 0 ist
+Bez R3, Summieren      #Falls der Vergleich "falsch" ergeben hat, summiere erneut auf
+
+jmp -1                 #"Beende" das Programm
+
+```
 
 # Assemblerbefehle
 Die Mnemoniks für die Assemblersprache stimmen mit den "Kurznamen" der Befehle im [Befehlssatz](https://github.com/Byter64/Hans/wiki/Befehlssatz) überein, sofern das Mnemonik ein Äquivalent im Befehlssatz hat. Im Befehlssatz kann die Funktion eines Befehls nachgeschaut werden.
