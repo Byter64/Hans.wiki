@@ -6,10 +6,13 @@ Die Assemblersprache unterstützt:
 1. 32 Allgemeineregister. Diese werden mit einem vorangehenden 'R' und einer Nummer zwischen 0 und 31 angesprochen. "R0" hat die Besonderheit, dass es ein Nullregister ist. Das bedeutet, sein Wert ist immer 0, und alle Veränderungen am Wert des Nullregisters sind wirkungslos.
 2. 32 Gleitkommaregister. Diese werden mit einem vorangehenden 'F' und einer Nummer zwischen 0 und 31 angesprochen.
 2. Immediateoperanden. Alle Immediateoperanden sind vorzeichenbehaftet und haben, mit Ausnahme des Jmp-Befehls, einen Wertebereich von -2<sup>16</sup> bis 2<sup>16</sup>-1. Der Immediate beim Jmp-Befehl hat einen Wertebreich von -2<sup>26</sup> bis 2<sup>26</sup>-1.
+2. Labels
+2. Sections
 
 ## Beispiel
 Dieses Beispiel berechnet die Gaußsumme auf naive Weiße, indem alle Zahlen bis zur gewünschten Zahl aufaddiert werden.
 ```
+.section .text     #Markiere, das der kommende Code im ".test" Abschnitt liegt
 .set Startwert, 15 #Erstelle eine Konstante mit dem Wert 15 und dem Namen Startwert
 
 #Initialisiere die benötigten Register
