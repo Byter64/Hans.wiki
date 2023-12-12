@@ -1,8 +1,8 @@
-Dieser Artikel beschreibt die Assemblersprache für den Hans. Der Syntax richtet sich nach dem Standardsyntax von vasm, welches in der [Dokumentation für vasm](http://sun.hasenbraten.de/vasm/release/vasm.pdf) beschrieben ist. Dort ist auch eine vollständige Liste mit allen Assembler-Anweisungen ("Directives"), die unterstützt werden. Dieser Artikel fasst das Grundlegendste vom Syntax zusammen und gibt eine Liste mit allen unterstützten Assemblerbefehlen.
+Dieser Artikel beschreibt die Assemblysprache für den Hans. Der Syntax richtet sich nach dem Standardsyntax von vasm, welches in der [Dokumentation für vasm](http://sun.hasenbraten.de/vasm/release/vasm.pdf) beschrieben ist. Dort ist auch eine vollständige Liste mit allen Assembler-Anweisungen ("Directives"), die unterstützt werden. Dieser Artikel fasst das Grundlegendste vom Syntax zusammen und gibt eine Liste mit allen unterstützten Assemblerbefehlen.
 
 # Syntax
 Die Großschreibung der Mnemoniks, einschließlich der Registernamen (z.B. R14, r14), ist irrelevant.
-Die Assemblersprache unterstützt:
+Die Assemblysprache unterstützt:
 1. 32 Allgemeineregister. Diese werden mit einem vorangehenden 'R' und einer Nummer zwischen 0 und 31 angesprochen. "R0" hat die Besonderheit, dass es ein Nullregister ist. Das bedeutet, sein Wert ist immer 0, und alle Veränderungen am Wert des Nullregisters sind wirkungslos.
 2. 32 Gleitkommaregister. Diese werden mit einem vorangehenden 'F' und einer Nummer zwischen 0 und 31 angesprochen.
 2. Immediateoperanden. Alle Immediateoperanden sind vorzeichenbehaftet und haben, mit Ausnahme des Jmp-Befehls, einen Wertebereich von -2<sup>16</sup> bis 2<sup>16</sup>-1. Der Immediate beim Jmp-Befehl hat einen Wertebreich von -2<sup>26</sup> bis 2<sup>26</sup>-1.
@@ -29,11 +29,11 @@ jmp -1                 #"Beende" das Programm
 
 ```
 
-# Assemblerbefehle
+# Assemblybefehle
 Die Mnemoniks für die Assemblersprache stimmen mit den "Kurznamen" der Befehle im [Befehlssatz](https://github.com/Byter64/Hans/wiki/Befehlssatz) überein, sofern das Mnemonik ein Äquivalent im Befehlssatz hat. Im Befehlssatz kann die Funktion eines Befehls nachgeschaut werden.
 
 Kurzerklärung:
-* **R**   Ein Allgmeinregister muss hier angegeben werden
+* **R**   Ein Allgemeinregister muss hier angegeben werden
 * **F**   Ein Gleitkommaregister muss hier angegeben werden
 * **I16**   Ein 16-Bit großer Immediateoperand muss hier angegeben werden
 * **I26**   Ein 26-Bit großer Immediateoperand muss hier angegeben werden
