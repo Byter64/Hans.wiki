@@ -9,7 +9,7 @@ Die Assemblersprache unterstützt:
 
 ## Beispiel
 Dieses Beispiel berechnet die Gaußsumme auf naive Weiße, indem alle Zahlen bis zur gewünschten Zahl aufaddiert werden.
-```asm
+```
 .set Startwert, 15 #Erstelle eine Konstante mit dem Wert 15 und dem Namen Startwert
 
 #Initialisiere die benötigten Register
