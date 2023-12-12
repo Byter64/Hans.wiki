@@ -1,5 +1,5 @@
 Dieser Artikel beschreibt die Funktionsweise des Assemblers, des Linkers und des Loaders.
-Für die Programmiersprache siehe _Link zur Wikiseite für Assemblersprache einfügen und die Seite erstellen_
+Für die Programmiersprache siehe [Assemblersprache](https://github.com/Byter64/Hans/wiki/Assemblersprache).
 
 # Assembler
 Der Assembler nimmt eine Textdatei und gibt eine Objektdatei-ähnliches Format aus, welches vom Linker weiterverarbeitet wird. 
