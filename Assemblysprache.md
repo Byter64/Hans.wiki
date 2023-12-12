@@ -9,6 +9,7 @@ Die Assemblysprache unterstützt:
 2. Labels
 2. Sections
 2. @l, @h, @ha
+2. Erklären, dass Store vertauscht ist
 
 ## Beispiel
 Dieses Beispiel berechnet die Gaußsumme auf naive Weiße, indem alle Zahlen bis zur gewünschten Zahl aufaddiert werden.
