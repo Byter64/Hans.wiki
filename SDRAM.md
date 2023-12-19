@@ -8,15 +8,15 @@
 | BefehlsCacheDaten [31:0]              | Eingang | BefehlsCache    | Die Daten die gelesen oder beschrieben werden soll |
 | DatenCacheDaten [31:0]                | Eingang | DatenCache      | Die Daten die gelesen oder beschrieben werden soll |
 | VideoCacheDaten [31:0]                | Eingang | VideoCache      | Die Daten die gelesen oder beschrieben werden soll |
-| BefehlsCacheLesenSchreiben            | Eingang | BefehlsCache    | Hoch wenn gelesen, niedrig wenn beschrieben werden soll |
-| DatenCacheLesenSchreiben              | Eingang | DatenCache      | Hoch wenn gelesen, niedrig wenn beschrieben werden soll |
-| VideoCacheLesenSchreiben              | Eingang | VideoCache      | Hoch wenn gelesen, niedrig wenn beschrieben werden soll |
-| BefehlsCacheAktion                    | Eingang | BefehlsCache    | Hoch wenn gelesen oder beschrieben werden soll |
-| DatenCacheAktion                      | Eingang | DatenCache      | Hoch wenn gelesen oder beschrieben werden soll |
-| VideoCacheAktion                      | Eingang | VideoCache      | Hoch wenn gelesen oder beschrieben werden soll |
-| BefehlsCacheGeladen                   | Ausgang | BefehlsCache    | Hoch für einen Takt, wenn Daten fertig geschrieben oder gelesen wurden |
-| DatenCacheGeladen                     | Ausgang | DatenCache      | Hoch für einen Takt, wenn Daten fertig geschrieben oder gelesen wurden |
-| VideoCacheGeladen                     | Ausgang | VideoCache      | Hoch für einen Takt, wenn Daten fertig geschrieben oder gelesen wurden |
+| BefehlsCacheLesen                     | Eingang | BefehlsCache    | Hoch wenn gelesen werden soll |
+| DatenCacheLesen                       | Eingang | DatenCache      | Hoch wenn gelesen werden soll |
+| VideoCacheLesen                       | Eingang | VideoCache      | Hoch wenn gelesen werden soll |
+| BefehlsCacheSchreiben                 | Eingang | BefehlsCache    | Hoch wenn beschrieben werden soll |
+| DatenCacheSchreiben                   | Eingang | DatenCache      | Hoch wenn beschrieben werden soll |
+| VideoCacheSchreiben                   | Eingang | VideoCache      | Hoch wenn beschrieben werden soll |
+| BefehlsCacheFertig                    | Ausgang | BefehlsCache    | Hoch für einen Takt, wenn Daten fertig geschrieben oder gelesen wurden |
+| DatenCacheFertig                      | Ausgang | DatenCache      | Hoch für einen Takt, wenn Daten fertig geschrieben oder gelesen wurden |
+| VideoCacheFertig                      | Ausgang | VideoCache      | Hoch für einen Takt, wenn Daten fertig geschrieben oder gelesen wurden |
 | DatenAusgabeCache [31:0]              | Ausgang | Alle Caches     | Die Daten die gelesen werden sollen liegen hier an |
 | Eingabe an SDRAMController            | Eingabe | SDRAMController | TODO |
 | Ausgabe an SDRAMController            | Ausgabe | SDRAMController | TODO |
