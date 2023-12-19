@@ -28,7 +28,7 @@ Der Cache erhält eine RAM-Adresse vom Prozessor von der gelesen oder auf die ge
 
 ## Zustände
 
-Zunächst befindet sich der Cache im Zustand IDLE.
+![](https://github.com/Byter64/Hans/blob/main/Artefakte/Cache.png?raw=true)
 
 ### IDLE
 
