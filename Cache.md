@@ -1,4 +1,4 @@
-Der Cache ist eine Komponente, die in üblichen Computern auf dem Prozessor liegt. Der Cache ist normalerweise in 3 Level unterteilt: L1, L2 und L3. Der Cache in diesem Projekt spiegelt den typischen L1-Cache. Der Cache ist dafür da, Zugriffszeiten des Prozessors auf den RAM zu verringern. Dafür werden Daten systematisch zwischengespeichert.
+Der Cache ist eine Komponente, die in üblichen Computern auf dem Prozessor liegt. Der Cache ist normalerweise in 3 Level unterteilt: L1, L2 und L3. Der Cache in diesem Projekt spiegelt den typischen L1-Cache wider. Der Cache ist dafür da, Zugriffszeiten des Prozessors auf den RAM zu verringern. Dafür werden Daten systematisch zwischengespeichert.
 
 # Funktionsweise
 
