@@ -1,4 +1,4 @@
-# RAM-Steuerung
+# Allgemein
 
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
