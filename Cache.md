@@ -2,9 +2,9 @@ Der Cache ist eine Komponente, die in üblichen Computern auf dem Prozessor lieg
 
 # Funktionsweise
 
-L1-Cache ist typischerweise direkt abgebildet, das heißt dass jedes Set genau einen Block hat. Für dieses Projekt bedeutet das, dass sich nicht mit der zusätzlichen Komplexität von Sets auseinander gesetzt werden muss. Es gibt zwei Parameter die angepasst werden können:
-- CACHESIZEBITS: Gibt an, dass 2<sup>CACHSIZEBITS</sup> Bytes im Cache gespeichert werden können. Bei CACHESIZEBITS = 4 können 2<sup>4</sup> = 16 Bytes im Cache gespeichert werden.
-- BLOCKSIZEBITS: Gibt an, dass 2<sup>BLOCKSIZEBITS</sup> Bytes in einem Block gespeichert werden. Bei BLOCKSIZEBITS = 2 werden 2<sup>2</sup> = 4 Bytes in einem Block gespeichert.
+L1-Cache ist typischerweise direkt abgebildet, das heißt dass jedes Set genau einen Block hat. Es gibt zwei Parameter die angepasst werden können:
+| CACHESIZEBITS | Gibt an, dass 2<sup>CACHSIZEBITS</sup> Bytes im Cache gespeichert werden können. Bei CACHESIZEBITS = 4 können 2<sup>4</sup> = 16 Bytes im Cache gespeichert werden. |
+| BLOCKSIZEBITS | Gibt an, dass 2<sup>BLOCKSIZEBITS</sup> Bytes in einem Block gespeichert werden. Bei BLOCKSIZEBITS = 2 werden 2<sup>2</sup> = 4 Bytes in einem Block gespeichert. |
 
 ## Block
 
