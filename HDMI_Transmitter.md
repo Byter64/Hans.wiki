@@ -1,4 +1,4 @@
-# HDMI_Transmitter
+# Allgemein
 
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
