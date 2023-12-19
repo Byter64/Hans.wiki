@@ -3,7 +3,7 @@ Der Cache ist eine Komponente, die in üblichen Computern auf dem Prozessor lieg
 # Funktionsweise
 
 L1-Cache ist typischerweise direkt abgebildet, das heißt dass jedes Set genau einen Block hat. Es gibt zwei Parameter die angepasst werden können:
-| Name | Beschreibung |
+| Parameter | Beschreibung |
 | :- | :- |
 | CACHESIZEBITS | Gibt an, dass 2<sup>CACHSIZEBITS</sup> Bytes im Cache gespeichert werden können. Bei CACHESIZEBITS = 4 können 2<sup>4</sup> = 16 Bytes im Cache gespeichert werden. |
 | BLOCKSIZEBITS | Gibt an, dass 2<sup>BLOCKSIZEBITS</sup> Bytes in einem Block gespeichert werden. Bei BLOCKSIZEBITS = 2 werden 2<sup>2</sup> = 4 Bytes in einem Block gespeichert. |
@@ -11,16 +11,20 @@ L1-Cache ist typischerweise direkt abgebildet, das heißt dass jedes Set genau e
 ## Block
 
 Der Speicher des Caches ist in Blöcke aufgeteilt. Ein Block besteht aus einer bestimmten Anzahl an Bytes. Jeder Block hat META-Daten zum Speicher:
-- Valid: Gibt an, ob im Block brauchbare Daten gespeichert sind.
-- Modified: Gibt an, ob die Daten im Block verändert wurden.
-- Tag: Gibt den assoziierten Tag der gespeicherten Daten an, damit auf die Adresse im RAM rüchgeschlossen werden kann.
+| Datenname | Beschreibung |
+| :- | :- |
+| Valid | Gibt an, ob im Block brauchbare Daten gespeichert sind. |
+| Modified | Gibt an, ob die Daten im Block verändert wurden. |
+| Tag | Gibt den assoziierten Tag der gespeicherten Daten an, damit auf die Adresse im RAM rüchgeschlossen werden kann. |
 
 ## Adresse
 
 Der Cache erhält eine RAM-Adresse vom Prozessor von der gelesen oder auf die geschrieben werden soll. Diese Adresse wird in drei Komponenten aufgeteilt:
-- Tag: Der Tag besteht aus dem Überschuss der Adresse, das heißt aus Adresslänge - CACHESIZEBITS. Er bestimmt die Assoziation eines Datenblocks im Cache mit dem dazugehörigen Datenblock im RAM.
-- Index: Der Index besteht aus der Anzahl der Sets im Cache. Für den direkt abgebildeten Cache bedeutet das, dass er aus der Anzahl der Blöcke besteht, das heißt aus CACHESIZEBITS - BLOCKSIZEBITS. Er bestimmt das bzw. den Block dem die Adresse im Cache zugehörig ist.
-- Offset: Der Offset besteht aus der Anzahl der Bytes in einem Block, das heißt aus BLOCKSIZEBITS. Er bestimmt die Zugehörigkeit der Adresse in einem Block.
+| Komponente | Position | Länge | Beschreibung |
+| :- | :- | :- | :- |
+| Tag | 1 | Adresslänge - CACHESIZEBITS | Der Tag bestimmt die Assoziation des Blocks im Cache zum Block im RAM. |
+| Index | 2 | CACHESIZEBITS - BLOCKSIZEBITS | Der Index bestimmt den Block im Cache. |
+| Offset | 3 | BLOCKSIZEBITS | Der Offset bestimmt die Stelle im Block. |
 
 ## Zustände
 
@@ -29,11 +33,12 @@ Zunächst befindet sich der Cache im Zustand IDLE.
 ### IDLE
 
 Der Cache erhält eine Adresse von der gelesen oder auf die geschrieben werden soll. Durch die Adresse wird der dazugehörige Block im Cache gefunden. Abhängig von den META-Daten des Blocks wechselt der Cache in einen anderen Zustand:
-- Block ist nicht valid: In dem Block sind keine brauchbaren Daten vorhanden. Der Block der Adresse kann aus dem RAM gelesen werden. -> READ
-- Tag der Adresse stimmt nicht mit Tag des Blocks überein:
-  - Block ist modified: In dem Block sind veränderte Daten gespeichert. Sie müssen erst noch in den RAM geschrieben werden. -> WRITE
-  - Block ist nicht modified: In dem Block sind Daten vorhanden die überschrieben werden können. -> READ
-- Ansonsten: Die Daten im Block können ausgegeben oder verändert werden. -> RETURN
+| Bedingung | Folgezustand | Beschreibung |
+| :- | :- | :- |
+| Block ist nicht valid | READ | In dem Block sind keine brauchbaren Daten vorhanden. Der Block der Adresse kann aus dem RAM gelesen werden. |
+| Tag der Adresse ist nicht Tag des Blocks und Block ist modified | WRITE | In dem Block sind veränderte Daten gespeichert. Sie müssen erst noch in den RAM geschrieben werden. |
+| Tag der Adresse ist nicht Tag des Blocks und Block ist nicht modified | READ | In dem Block sind Daten vorhanden die überschrieben werden können |
+| Ansonsten | RETURN | Die Daten im Block können ausgegeben oder verändert werden. |
 
 ### WRITE_START
 
@@ -41,7 +46,7 @@ Dieser Zustand ist nur dazu da, damit der RAM Ausgang zum Schreiben einen Takt P
 
 ### WRITE
 
-Der Cache schreibt die gespeicherten Daten in einem Cache-Block in den dazugehörigen RAM-Block. Da mehrere Bytes geschrieben werden müssen gibt es mehrere Durchläufe die durch die Variable _current_ram_offset_ und _next_ram_offset_ geregelt werden. Sobald ein Byte in den RAM-Block geschrieben wurden wechselt der Cache in den nächsten Zustand:
+Der Cache schreibt die gespeicherten Daten in einem Cache-Block in den dazugehörigen RAM-Block. Da mehrere Bytes geschrieben werden müssen gibt es mehrere Durchläufe die durch die Variable _current_ram_offset_ und _next_ram_offset_ geregelt werden. Sobald ein Byte in den RAM-Block geschrieben wurde, wechselt der Cache in den nächsten Zustand:
 - _next_ram_offset_ ist 0: Der Block wurde fertig geschrieben. Ein neuer Block kann jetzt eingelesen werden. -> READ
 - _next_ram_offset_ ist nicht 0: Der Block wurde noch nicht fertig geschrieben. -> WRITE_START
 
@@ -51,7 +56,7 @@ Dieser Zustand ist nur dazu da, damit der RAM Ausgang zum Lesen einen Takt Pause
 
 ### READ
 
-Der Cache liest die Daten des RAM-Blocks gegeben durch die Adresse in den dazugehörigen Cache-Block. Da mehrere Bytes gelesen werden müssen gibt es mehrere Durchläufe die durch die Variable _current_ram_offset_ und _next_ram_offset_ geregelt werden. Sobald ein Byte aus den RAM-Block gelesen wurden wechselt der Cache in den nächsten Zustand:
+Der Cache liest die Daten des RAM-Blocks gegeben durch die Adresse in den dazugehörigen Cache-Block. Da mehrere Bytes gelesen werden müssen gibt es mehrere Durchläufe die durch die Variable _current_ram_offset_ und _next_ram_offset_ geregelt werden. Sobald ein Byte aus den RAM-Block gelesen wurde, wechselt der Cache in den nächsten Zustand:
 - _next_ram_offset_ ist 0: Der Block wurde fertig gelesen. Die Daten im Block können ausgegeben oder verändert werden. -> RETURN
 - _next_ram_offset_ ist nicht 0: Der Block wurde noch nicht fertig gelesen. -> READ_START
 
