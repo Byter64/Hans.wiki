@@ -10,24 +10,25 @@ Die Assemblysprache unterstützt:
 2. Sections
 2. @l, @h, @ha
 2. Erklären, dass Store vertauscht ist
+2. Kommentare mit ';'
 
 ## Beispiel
 Dieses Beispiel berechnet die Gaußsumme auf naive Weiße, indem alle Zahlen bis zur gewünschten Zahl aufaddiert werden.
 ```
-.section .text     #Markiere, das der kommende Code im ".test" Abschnitt liegt
-.set Startwert, 15 #Erstelle eine Konstante mit dem Wert 15 und dem Namen Startwert
+.section .text     ;Markiere, das der kommende Code im ".test" Abschnitt liegt
+.set Startwert, 15 ;Erstelle eine Konstante mit dem Wert 15 und dem Namen Startwert
 
-#Initialisiere die benötigten Register
-Addi R2, R0, Startwert #Setze den Startwert
-Add R1, R0, R0         #Setze R1 auf 0
+;Initialisiere die benötigten Register
+Addi R2, R0, Startwert ;Setze den Startwert
+Add R1, R0, R0         ;Setze R1 auf 0
 
-Summieren:             #Erstelle ein Label, um später hierher zurückzuspringen
-Add R1, R1, R2         #Summiere auf
-Subi R2, R2, 1         #Reduziere den Zähler um eins
-Ce R3, R2, R0          #Vergleiche, ob der Zähler gleich 0 ist
-Bez R3, Summieren      #Falls der Vergleich "falsch" ergeben hat, summiere erneut auf
+Summieren:             ;Erstelle ein Label, um später hierher zurückzuspringen
+Add R1, R1, R2         ;Summiere auf
+Subi R2, R2, 1         ;Reduziere den Zähler um eins
+Ce R3, R2, R0          ;Vergleiche, ob der Zähler gleich 0 ist
+Bez R3, Summieren      ;Falls der Vergleich "falsch" ergeben hat, summiere erneut auf
 
-jmp -1                 #"Beende" das Programm
+jmp -1                 ;"Beende" das Programm
 
 ```
 
