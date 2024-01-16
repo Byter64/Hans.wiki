@@ -61,31 +61,21 @@ Der Cache erhält eine Adresse von der gelesen oder auf die geschrieben werden s
 | Tag der Adresse ist nicht Tag des Blocks und Block ist nicht modified | READ   | In dem Block sind Daten vorhanden die überschrieben werden können |
 | Ansonsten                                                             | RETURN | Die Daten im Block können ausgegeben oder verändert werden. |
 
-### WRITE_START
-
-Dieser Zustand ist nur dazu da, damit der RAM Ausgang zum Schreiben einen Takt Pause hat um einen Auftakt zu generieren.
-Folgezustand: WRITE
-
 ### WRITE
 
 Der Cache schreibt die gespeicherten Daten in einem Cache-Block in den dazugehörigen RAM-Block. Da mehrere Bytes geschrieben werden müssen gibt es mehrere Durchläufe die durch die Variable _current_ram_offset_ und _next_ram_offset_ geregelt werden. Sobald ein Byte in den RAM-Block geschrieben wurde, wechselt der Cache in den nächsten Zustand:
 | Bedingung | Folgezustand | Beschreibung |
 | :- | :- | :- |
-| _next_ram_offset_ ist 0       | READ        | Der Block wurde fertig geschrieben. Ein neuer Block kann jetzt eingelesen werden. |
-| _next_ram_offset_ ist nicht 0 | WRITE_START | Der Block wurde noch nicht fertig geschrieben. |
-
-### READ_START
-
-Dieser Zustand ist nur dazu da, damit der RAM Ausgang zum Lesen einen Takt Pause hat um einen Auftakt zu generieren.
-Folgezustand: READ
+| _next_ram_offset_ ist 0       | READ  | Der Block wurde fertig geschrieben. Ein neuer Block kann jetzt eingelesen werden. |
+| _next_ram_offset_ ist nicht 0 | WRITE | Der Block wurde noch nicht fertig geschrieben. |
 
 ### READ
 
 Der Cache liest die Daten des RAM-Blocks gegeben durch die Adresse in den dazugehörigen Cache-Block. Da mehrere Bytes gelesen werden müssen gibt es mehrere Durchläufe die durch die Variable _current_ram_offset_ und _next_ram_offset_ geregelt werden. Sobald ein Byte aus den RAM-Block gelesen wurde, wechselt der Cache in den nächsten Zustand:
 | Bedingung | Folgezustand | Beschreibung |
 | :- | :- | :- |
-| _next_ram_offset_ ist 0       | RETURN     | Der Block wurde fertig gelesen. Die Daten im Block können ausgegeben oder verändert werden. |
-| _next_ram_offset_ ist nicht 0 | READ_START | Der Block wurde noch nicht fertig gelesen. |
+| _next_ram_offset_ ist 0       | RETURN | Der Block wurde fertig gelesen. Die Daten im Block können ausgegeben oder verändert werden. |
+| _next_ram_offset_ ist nicht 0 | READ   | Der Block wurde noch nicht fertig gelesen. |
 
 ### RETURN
 
