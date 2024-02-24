@@ -18,7 +18,16 @@ Das Ausgabeformat des Linkers hat folgenden Aufbau:
 2. Abschnitte: Unter diesem Punkt werden alle in der Datei definierten Abschnitte aufgelistet. Jeder Abschnitt besteht aus drei Teilen: **Symbole** beinhaltet **alle** Symbole, die Labels darstellen und innerhalb dieses Abschnitts definiert sind. **Relokationen** beinhaltet alle Verwendungen von Symbolen, die nicht in dieser Datei definiert sind (siehe weiter unten [Relokationen](https://github.com/Byter64/Hans/wiki/Assembler,-Linker-und-Loader#Relokationen)). **Daten** beinhaltet den Programmcode dieses Abschnitts als Hexformat. Hierbei ist zu beachten, dass dieser Programmcode noch nicht funktionsfähig ist, falls noch Relokationen vorgenommen werden müssen.
 
 ### Relokationen
+Eine Relokation meint hier das Einsetzen von Daten. Diese werden in der Assemblerausgabe aufgeschrieben, wenn der Assembler diese nicht selbst ausführen konnte (z.B. weil das dafür nötige Symbol dem Assembler nicht bekannt ist). Der Linker hat dann die Aufgabe, dies Daten zu ersetzen, da zur Linkzeit die Werte aller Symbole bekannt sein müssen. (Anmerkung: Dies ist bei uns nur möglich, weil wir wissen, an welcher Speicheradresse unser Programm geladen wird. Bei z.B. geläufigen Betriebssystemen wie Windows oder Linux, muss der Loader teilweise noch Daten ersetzen.)
 
+Eine Relokation trägt folgende Daten:
+1. Den Index des (32-Bit) Bytes im Datenstring (Byteoffset)
+2. Den Bitoffset innerhelb des Bytes (nach Bigendian, ein Bitoffest von 0 bedeutet, dass das Ersetzen beim linkesten (=höchstwertigsten) Bit beginnt)
+3. Die Anzahl der Bits, die ersetzt werden sollen
+4. Eine Bitmaske, die zusätzlich angibt, welche Bits ersetzt werden sollen
+5. Ein zum Symbolwert zu addierender Wert, falls z.B. "Symbol + 10" im Assemblycode geschrieben steht 
+6. Der Name des Symbols
+7. Ob die Differenz zwischen dem Symbolwert und der Addresse, an der das zu ersetzende Byte steht, eingesetzt werden soll (Bei "Jmp", "Bez", "Bnez" und "Jal" der Fall".
 
 ### Beispiel
 ```
