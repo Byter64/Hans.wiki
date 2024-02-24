@@ -11,6 +11,9 @@ Der Assembler befindet sich im "Assembler" Ordner. Er wird über die Kommandozei
 ```vasm Eingabe.Endung -Fhans -o Ausgabe.out ```
 Wobei Eingabe.Endung die Textdatei samt Endung ist, die assembliert werden soll, und Ausgabe.out der Name der Ausgabedatei ist. "-o Ausgabe.out" kann auch weggelassen werden. Hierbei wird der Ausgabename automatisch zu "a.out" gesetzt.
 
+## Nutzung über den Programmbauer
+Hier muss lediglich auf den Knopf zum assemblieren gedrückt werden. Näheres muss hier noch beschrieben werden.
+
 ## Ausgabeformat des Assemblers
 
 Das Ausgabeformat des Linkers hat folgenden Aufbau:
