@@ -15,11 +15,12 @@ Wobei Eingabe.Endung die Textdatei samt Endung ist, die assembliert werden soll,
 
 Das Ausgabeformat des Linkers hat folgenden Aufbau:
 1. Symbole: Unter diesem Punkt werden alle Konstanten zusammengefasst, also alle Symbole, die **keine** Labels darstellen. Falls der Wert eines verwendeten Symbols nicht in dieser Datei definiert wurde, wird der Wert mit einem Fragezeichen angegeben.
-2.Abschnitte: Unter diesem Punkt werden alle in der Datei definierten Abschnitte aufgelistet. Jeder Abschnitt besteht aus drei Teilen: **Symbole** beinhaltet **alle** Symbole, die Labels darstellen und innerhalb dieses Abschnitts definiert sind. **Relokationen** beinhaltet alle Verwendungen von Symbolen, die nicht in dieser Datei definiert sind (siehe weiter unten [Relokationen](https://github.com/Byter64/Hans/wiki/Assembler,-Linker-und-Loader#Relokationen)). **Daten** beinhaltet den Programmcode dieses Abschnitts als Hexformat. Hierbei ist zu beachten, dass dieser Programmcode noch nicht funktionsfähig ist, falls noch Relokationen vorgenommen werden müssen.
+2. Abschnitte: Unter diesem Punkt werden alle in der Datei definierten Abschnitte aufgelistet. Jeder Abschnitt besteht aus drei Teilen: **Symbole** beinhaltet **alle** Symbole, die Labels darstellen und innerhalb dieses Abschnitts definiert sind. **Relokationen** beinhaltet alle Verwendungen von Symbolen, die nicht in dieser Datei definiert sind (siehe weiter unten [Relokationen](https://github.com/Byter64/Hans/wiki/Assembler,-Linker-und-Loader#Relokationen)). **Daten** beinhaltet den Programmcode dieses Abschnitts als Hexformat. Hierbei ist zu beachten, dass dieser Programmcode noch nicht funktionsfähig ist, falls noch Relokationen vorgenommen werden müssen.
 
 ### Relokationen
 
-Beispiel:
+
+### Beispiel
 ```
 Symbole:
 .ZeigeR1AufLEDs:?
@@ -53,7 +54,6 @@ AndererAbschnitt:
 	F4010000C0210036
 
 ```
-
 # Linker
 
 # Loader
