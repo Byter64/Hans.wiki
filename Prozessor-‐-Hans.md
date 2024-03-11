@@ -161,9 +161,9 @@ Multiplexer entscheiden zwischen Signalen anhand von Steuerungssignalen. Wir hab
 ### MultiplexerAluDaten2
 | Name | Richtung | Ursprung/Ziel | Beschreibung |
 | :-   | :-       | :-            | :-           |
-| AktuellerPC[25:0]  | Programmzähler | ALU | Der aktuelle PC |
-| QuellDaten1[31:0]  | Register | Programmzähler | Daten aus Quellregister 2 |
-| RelativerSprungBefehl | Instruktionsdekodierer| Instruktionsdekodierer | Falls hoch, ist der aktuelle Befehl ein relativer Sprung|
+| AktuellerPC[25:0]  | Eingang| Programmzähler | Der aktuelle PC |
+| QuellDaten1[31:0]  | Eingang| Register | Daten aus Quellregister 2 |
+| RelativerSprungBefehl | Eingang| Instruktionsdekodierer | Falls hoch, ist der aktuelle Befehl ein relativer Sprung|
 | Daten1[31:0]    | Ausgang | ALU | Die Daten, die weitergegeben werden sollen: <br> Standard: QuellDaten1 <br> RelativerSprungBefehl == 1: AktuellerPC|
 
 ### MultiplexerNeuerPC
