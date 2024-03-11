@@ -16,7 +16,7 @@ Modul SDKarte
 | MISO            | Eingang  | SDCard        | Master in Slave out |
 | SCLK            | Ausgang  | SDCard        | Clock für SDKarte |
 
-S_controller Modul genommen von:
+Sd_controller Modul genommen von:
 https://web.mit.edu/6.111/volume2/www/f2019/tools/sd_controller.v
 
 Das Modul nimmt eine Adresse und liest (hoffentlich) 32-Bit von der Adresse aus. Dafür gibt er den Sektor an das SD_controller Modul weiter. Ein Sektor besteht aus 512 Bytes und ist somit 128 32-Bit Daten. Durch einen Zähler und der Datenadresse werden somit die richtigen 32-Bit gespeichert und weitergegeben.
