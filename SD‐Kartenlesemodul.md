@@ -4,11 +4,13 @@ Modul SDKarte
 | :-              | :-       | :-            | :-           |
 | Clock           | Eingang  | EXTERN        | Taktgeber, 25Mhz |
 | Reset           | Eingang  | EXTERN        | Resetsignal |
+| <ins>Interface<ins>     |
 | Adresse[31:0]   | Eingang  | CPU           | Welche Daten gelesen werden sollen [31:12] Sektoradresse, [11:6] Datenadresse, [5:0] ignoriert|
 | Lesen           | Eingang  | CPU           | Hoch wenn gelesen werden soll |
 | Daten[31:0]     | Ausgang  | CPU           | Daten die gelesen werden |
 | Fertig          | Ausgang  | CPU           | Hoch wenn Daten gelesen werden können |
 | Busy            | Ausgang  | CPU           | Hoch wenn Modul gerade beschäftigt ist |
+| <ins>SDKarte<ins>     |
 | MISO            | Eingang  | IOPins        | Master in Slave out |
 | CS              | Ausgang  | IOPins        | Chip select |
 | MOSI            | Ausgang  | IOPins        | Master out Slave in |
