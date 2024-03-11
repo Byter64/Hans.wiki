@@ -11,10 +11,10 @@ Modul SDKarte
 | Fertig          | Ausgang  | CPU           | Hoch wenn Daten gelesen werden können |
 | Busy            | Ausgang  | CPU           | Hoch wenn Modul gerade beschäftigt ist |
 | <ins>SDKarte<ins>     |
-| MISO            | Eingang  | IOPins        | Master in Slave out |
-| CS              | Ausgang  | IOPins        | Chip select |
-| MOSI            | Ausgang  | IOPins        | Master out Slave in |
-| SCLK            | Ausgang  | IOPins        | Clock für SDKarte |
+| MISO            | Eingang  | IO-Pins        | Master in Slave out |
+| CS              | Ausgang  | IO-Pins        | Chip select |
+| MOSI            | Ausgang  | IO-Pins        | Master out Slave in |
+| SCLK            | Ausgang  | IO-Pins        | Clock für SDKarte |
 
 Sd_controller Modul genommen von:
 https://web.mit.edu/6.111/volume2/www/f2019/tools/sd_controller.v
