@@ -2,14 +2,14 @@ Modul SDKarte
 
 | Name            | Richtung | Ursprung/Ziel | Beschreibung |
 | :-              | :-       | :-            | :-           |
-| <ins>Interface<ins>     |
-| Clock           | Eingang  | EXTERN        | Taktgeber, 25Mhz |
+| <ins>Allgemein<ins>     |
+| Clock           | Eingang  | EXTERN        | Taktgeber, sollten 25Mhz sein|
 | Reset           | Eingang  | EXTERN        | Resetsignal |
-| Adresse[31:0]   | Eingang  | CPU           | Welche Daten gelesen werden sollen [31:12] Sektoradresse, [11:6] Datenadresse, [5:0] ignoriert|
+| Adresse[31:0]   | Eingang  | CPU           | An welcher Adresse Daten gelesen werden sollen. Adresse ist für 32-Bit Bytes|
 | Lesen           | Eingang  | CPU           | Hoch wenn gelesen werden soll |
 | Daten[31:0]     | Ausgang  | CPU           | Daten die gelesen werden |
-| Fertig          | Ausgang  | CPU           | Hoch wenn Daten gelesen werden können |
-| Busy            | Ausgang  | CPU           | Hoch wenn Modul gerade beschäftigt ist |
+| Fertig          | Ausgang  | CPU           | Hoch wenn Daten bereit stehen |
+| Busy            | Ausgang  | CPU           | Hoch wenn Modul gerade beschäftigt ist. Solange Busy hoch ist werden Leseanfragen ignoriert |
 | <ins>SDKarte<ins>     |
 | MISO            | Eingang  | IO-Pins        | Master in Slave out |
 | CS              | Ausgang  | IO-Pins        | Chip select |
@@ -19,4 +19,6 @@ Modul SDKarte
 Sd_controller Modul genommen von:
 https://web.mit.edu/6.111/volume2/www/f2019/tools/sd_controller.v
 
-Das Modul nimmt eine Adresse und liest (hoffentlich) 32-Bit von der Adresse aus. Dafür gibt er den Sektor an das SD_controller Modul weiter. Ein Sektor besteht aus 512 Bytes und ist somit 128 32-Bit Daten. Durch einen Zähler und der Datenadresse werden somit die richtigen 32-Bit gespeichert und weitergegeben.
+Das Modul nimmt eine Adresse (für 32-Bit) und liest 32-Bit von dieser Adresse aus. Das Modul ist nicht von Anfang an ansprechbar, weil sich der sd_controller erst initialisieren muss. Sobald [Busy] unten ist, ist das Modul bereit.
+
+Beim Lesen mehrerer Daten direkt hintereinander sollte [Lesen] trotzdem nicht durchgängig hoch sein, sondern erst wieder hoch gesetzt werden, wenn [Busy] unten ist. Bei unseren Tests kam es sonst zu Fehlern.
