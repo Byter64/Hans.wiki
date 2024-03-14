@@ -19,6 +19,6 @@ Modul SDKarte
 Sd_controller Modul genommen von:
 https://web.mit.edu/6.111/volume2/www/f2019/tools/sd_controller.v
 
-Das Modul nimmt eine Adresse (für 32-Bit) und liest 32-Bit von dieser Adresse aus. Das Modul ist nicht von Anfang an ansprechbar, weil sich der sd_controller erst initialisieren muss. Sobald [Busy] unten ist, ist das Modul bereit.
+Das Modul nimmt eine Adresse (für 32-Bit Bytes) und liest 32-Bit von dieser Adresse aus. Das Modul ist nicht von Anfang an ansprechbar, weil sich der sd_controller erst initialisieren muss. Sobald [Busy] unten ist, ist das Modul bereit.
 
 Beim Lesen mehrerer Daten direkt hintereinander sollte [Lesen] trotzdem nicht durchgängig hoch sein, sondern erst wieder hoch gesetzt werden, wenn [Busy] unten ist. Bei unseren Tests kam es sonst zu Fehlern.
