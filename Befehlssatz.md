@@ -35,7 +35,7 @@ Befehle im R-Format haben zwei **Quellregister** (Q-Reg) und ein **Zielregister*
 | Größe | - | 2-Bits   | 4-Bits | 5-Bits     | 5-Bits | 5-Bits | 5-Bits | 6-Bits   |
 
 ### **Immediateformat** (I)
-Befehle im I-Format haben ein **Quellregister** und ein **Zielregister**. Zusätzlich hat es einen 16-Bit **Immediateoperanden**, der vorzeichenbehaftet ist. Es gibt hier nur 5 Funktionsbits, weil Bit 5 eh immer 0 ist, da keine Floats im Immediateoperand unterstützt werden.
+Befehle im I-Format haben ein **Quellregister** und ein **Zielregister**. Zusätzlich hat es einen 16-Bit **Immediateoperanden**. Dieser ist grundsätzlich immer vorzeichenbehaftet, außer für logische Befehle (von andi bis slri). Es gibt hier nur 5 Funktionsbits, weil Bit 5 eh immer 0 ist, da keine Floats im Immediateoperand unterstützt werden.
 
 | Bits  | - | 31:31    | 30:26    | 25:21      | 20:16  | 15:0   |
 | :-:   | - | :------: | :----:   | :--------: | :----: | :----: |
