@@ -101,16 +101,16 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 
 | Dauer <br> in Takten | Befehle |
 | :-                   | :- |
-| 1 | Add, Sub, Mul, Sla, Sra, Ce, Cne, Cg, Cl, Cgu, Clu, Not, And, Or, Xor, Xnor, Sll, Srl, Ce.s, Cne.s, FToUI |
+| 1 | Add, Sub, Mul, Sla, Sra, Ce, Cne, Cg, Cl, Cgu, Clu, Not, And, Or, Xor, Xnor, Sll, Srl, Ce.s, Cne.s, FToUI, Mod, Div |
 | 2 | FToI |
 | 5 | IToF, UIToF |
-| 7 | Div*, Add.s, Sub.s, Cg.s, Cl.s |
-| 9 | Mod*, Mul.s |
+| 7 | Add.s, Sub.s, Cg.s, Cl.s |
+| 9 | Mul.s |
 | 10 | Sqrt.s |
 | 16 | Sqrt* |
 | 32 | Div.s |
 
-*maximale Anzahl an Takten
+*Maximale Anzahl an Takten
 
 Quellen von nicht selber geschriebenen Modulen:
 - Alle Float Module: [Verilog Math](https://github.com/dawsonjon/verilog-math)
