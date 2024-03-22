@@ -58,8 +58,12 @@ Kurzerklärung:
 | Cne     | R | R | R |
 | Cg      | R | R | R |
 | Cl      | R | R | R |
+| Cge      | R | R | R |
+| Cle      | R | R | R |
 | Cgu     | R | R | R |
 | Clu     | R | R | R |
+| Cgeu     | R | R | R |
+| Cleu     | R | R | R |
 | IToF    | F | R |   |
 | UIToF   | F | R |   |
 | Not     | R | R |   |
@@ -78,6 +82,8 @@ Kurzerklärung:
 | Cne.s   | R | F | F |
 | Cg.s    | R | F | F |
 | Cl.s    | R | F | F |
+| Cge.s    | R | F | F |
+| Cle.s    | R | F | F |
 | FToI    | R | F |   |
 | FToUI   | R | F |   |
 | Addi    | R | R | I16 |
