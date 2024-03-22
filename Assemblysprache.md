@@ -1,5 +1,7 @@
 Dieser Artikel beschreibt die Assemblysprache für den Hans. Der Syntax richtet sich nach dem Standardsyntax von vasm, welches in der [Dokumentation für vasm](http://sun.hasenbraten.de/vasm/release/vasm.pdf) beschrieben ist. Dort ist auch eine vollständige Liste mit allen Assembler-Anweisungen ("Directives"), die unterstützt werden. Dieser Artikel fasst das Grundlegendste vom Syntax zusammen und gibt eine Liste mit allen unterstützten Assemblerbefehlen.
 
+Bei den Befehlen der Assemblysprache gibt es einige "Pseudobefehle" (z.B. cge, cle). Diese existieren im Befehlssatz des Prozessors nicht, aber können vollständig durch zwielichtige Tricks dargestellt werden (z.B. cge A, X, Y <==> cl A, Y, X).
+
 # Syntax
 Die Großschreibung der Mnemoniks, einschließlich der Registernamen (z.B. R14, r14), ist irrelevant.
 Die Assemblysprache unterstützt:
