@@ -40,6 +40,9 @@ Kurzerklärung:
 * **R**   Ein Allgemeinregister muss hier angegeben werden
 * **F**   Ein Gleitkommaregister muss hier angegeben werden
 * **I**   Ein Immediateoperand muss hier angegeben werden
+* **Z**   Das erste angegebene Register
+* **Q1**  Das zweite angegebene Register (bei Bez und Bnez das erste)
+* **Q2** Des dritte angegebene Register
 
 | Syntax | Datentyp (Ergebnis/Operanden) | Kurzbeschreibung |
 | :-| :-| :-| 
