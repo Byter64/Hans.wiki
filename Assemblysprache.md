@@ -118,3 +118,5 @@ Kurzerklärung:
 | Bnez R, I         | Int | Falls Q1 != 0, dann PC := PC + I      |
 | Jal R, I          | Int/Int | Z := PC und PC := PC + I          |
 | Jmp I             | Int | PC := PC + I                          |
+
+[^1]Q2 is actually interpreted as an int
