@@ -43,7 +43,7 @@ Kurzerklärung:
 * **F**   Ein Gleitkommaregister muss hier angegeben werden
 * **I**   Ein Immediateoperand muss hier angegeben werden
 
-| Syntax | Datentyp| Kurzbeschreibung |
+| Syntax | Datentyp (Ziel/Quellen) | Kurzbeschreibung |
 | :-| :-| :-| 
 | Add R, R, R       |   | Z := Q1 + Q2                     |
 | Sub R, R, R       |   | Z := Q1 - Q2                     |
