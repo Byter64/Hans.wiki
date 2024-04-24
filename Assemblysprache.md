@@ -63,8 +63,8 @@ Kurzerklärung:
 | Cgeu R, R, R      | Bool/Uint  | Z := Q1 >= Q2                  |
 | Clu R, R, R       | Bool/Uint  | Z := Q1 < Q2                   |
 | Cleu R, R, R      | Bool/Uint  | Z := Q1 <= Q2                  |
-| Itof F, R         | ̃Float/Int  | Z := (float)Q1                 |
-| Uitof F, R        | ̃Float/Uint  | Z := (float)Q1                |
+| Itof F, R         | Float/Int  | Z := (float)Q1                 |
+| Uitof F, R        | Float/Uint  | Z := (float)Q1                |
 | Not R, R          | Bitstring/Bitstring | Z := ~Q1              |
 | And R, R, R       | Bitstring/Bitstring | Z := Q1 & Q2          |
 | Or  R, R, R       | Bitstring/Bitstring | Z := Q1 | Q2          |
@@ -102,21 +102,23 @@ Kurzerklärung:
 | Cgeui R, R, I     | Bool/Uint | Z := Q1 >= I                    |
 | Clui R, R, I      | Bool/Uint | Z := Q1 < I                     |
 | Cleui R, R, I     | Bool/Uint | Z := Q1 <= I                    |
-| Addis R, R, I     | Int/Int | Z := Q1 + I                       |
+| Addis R, R, I     | Int/Int | Z := Q1 + (I << 16)               |
 | Andi R, R, I      | Bitstring/Bitstring | Z := Q1 & I           |
 | Ori R, R, I       | Bitstring/Bitstring | Z := Q1 | I           |
 | Xori R, R, I      | Bitstring/Bitstring | Z := Q1 ^ I           |
 | Xnori R, R, I     | Bitstring/Bitstring | Z := !(Q1 ^ I)        |
-| Slli R, R, I      | Bitstring/Bitstring[^1] | Z := Q1 << I      |
-| Srli R, R, I      | Bitstring/Bitstring[^1] | Z := Q1 >> I      |
+| Slli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 << I      |
+| Srli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 >> I      |
 | Load R, R, I      | Int/Int  | Z := RAM[Q1 + I]                 |
 | Load.s F, R, I    | Float/Int  | Z := RAM[Q1 + I]               |
-| Store R, R, I     | Int/Int[^2] | RAM[Z + I] := Q1              |
-| Store.s R, F, I   | Int/Float[^3]  | RAM[Z + I] := Q1           |
+| Store R, R, I     | Int/Int² | RAM[Z + I] := Q1              |
+| Store.s R, F, I   | Int/Float³  | RAM[Z + I] := Q1           |
 | Jreg R            | Int | PC := Z                               |
 | Bez R, I          | Int | Falls Q1 == 0, dann PC := PC + I      |
 | Bnez R, I         | Int | Falls Q1 != 0, dann PC := PC + I      |
 | Jal R, I          | Int/Int | Z := PC und PC := PC + I          |
 | Jmp I             | Int | PC := PC + I                          |
 
-[^1]Q2 is actually interpreted as an int
+¹Q2 wird als Int interpretiert.
+²der Datentyp von Q1 ist hier egal. I ist int.
+³der Datentyp von I ist int.
