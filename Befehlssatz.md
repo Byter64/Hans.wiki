@@ -81,7 +81,7 @@ Kürzelerklärung:
 | Clu     | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1101 | Z := Q1 < Q2 <br>(Hinweis: Q1 und Q2 werden als <br>vorzeichenlose Ganzzahlen interpretiert)|
 | IToF    | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1110 | Zf := (float)Q1 |
 | UIToF   | R | 000000 xxxxx xxxxx xxxxx zzzzz 00 1111 | Zf := (float)Q1 <br>(Hinweis: Q1 wird als <br>vorzeichenlose Ganzzahl interpretiert)|
-| Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 0000 | Z := !Q1 |
+| Not     | R | 000000 xxxxx xxxxx zzzzz zzzzz 01 0000 | Z := ~Q1 |
 | And     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0001 | Z := Q1 & Q2|
 | Or      | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0010 | Z := Q1 \| Q2 |
 | Xor     | R | 000000 xxxxx xxxxx xxxxx zzzzz 01 0011 | Z := Q1 ^ Q2 |
