@@ -7,7 +7,7 @@ Die Großschreibung der Mnemoniks, einschließlich der Registernamen (z.B. R14, 
 Die Assemblysprache unterstützt:
 1. 32 Allgemeineregister. Diese werden mit einem vorangehenden 'R' und einer Nummer zwischen 0 und 31 angesprochen. "R0" hat die Besonderheit, dass es ein Nullregister ist. Das bedeutet, sein Wert ist immer 0, und alle Veränderungen am Wert des Nullregisters sind wirkungslos.
 2. 32 Gleitkommaregister. Diese werden mit einem vorangehenden 'F' und einer Nummer zwischen 0 und 31 angesprochen.
-2. Immediateoperanden. Alle Immediateoperanden sind vorzeichenbehaftet und haben, mit Ausnahme des Jmp-Befehls, einen Wertebereich von -2<sup>16</sup> bis 2<sup>16</sup>-1. Der Immediate beim Jmp-Befehl hat einen Wertebreich von -2<sup>26</sup> bis 2<sup>26</sup>-1.
+2. Immediateoperanden. Soweit nicht anders vermerkt sind alle Immediates vorzeichenbehaftet und haben einen Wertebereich von -2<sup>16</sup> bis 2<sup>16</sup>-1.
 2. Labels
 2. Sections
 2. @l, @h, @ha
@@ -31,7 +31,8 @@ Subi R2, R2, 1         ;Reduziere den Zähler um eins
 Ce R3, R2, R0          ;Vergleiche, ob der Zähler gleich 0 ist
 Bez R3, Summieren      ;Falls der Vergleich "falsch" ergeben hat, summiere erneut auf
 
-jmp -1                 ;"Beende" das Programm
+Ende: 
+jmp Ende                 ;"Beende" das Programm
 
 ```
 
@@ -95,13 +96,13 @@ Kurzerklärung:
 | Cei R, R, I       | Bool/Int | Z := Q1 == I                     |
 | Cnei R, R, I      | Bool/Int | Z := Q1 != I                     |
 | Cgi R, R, I       | Bool/Int | Z := Q1 > I                      |
-| Cgei R, R, I      | Bool/Int | Z := Q1 >= I                     |
+| Cgei R, R, I      | Bool/Int⁵ | Z := Q1 >= I                    |
 | Cli R, R, I       | Bool/Int | Z := Q1 < I                      |
-| Clei R, R, I      | Bool/Int | Z := Q1 <= I                     |
+| Clei R, R, I      | Bool/Int⁶ | Z := Q1 <= I                    |
 | Cgui R, R, I      | Bool/Uint | Z := Q1 > I                     |
-| Cgeui R, R, I     | Bool/Uint | Z := Q1 >= I                    |
+| Cgeui R, R, I     | Bool/Uint⁷ | Z := Q1 >= I                   |
 | Clui R, R, I      | Bool/Uint | Z := Q1 < I                     |
-| Cleui R, R, I     | Bool/Uint | Z := Q1 <= I                    |
+| Cleui R, R, I     | Bool/Uint⁸ | Z := Q1 <= I                   |
 | Addis R, R, I     | Int/Int | Z := Q1 + (I << 16)               |
 | Andi R, R, I      | Bitstring/Bitstring | Z := Q1 & I           |
 | Ori R, R, I       | Bitstring/Bitstring | Z := Q1 | I           |
@@ -117,10 +118,20 @@ Kurzerklärung:
 | Bez R, I          | Int | Falls Q1 == 0, dann PC := PC + I      |
 | Bnez R, I         | Int | Falls Q1 != 0, dann PC := PC + I      |
 | Jal R, I          | Int/Int | Z := PC und PC := PC + I          |
-| Jmp I             | Int | PC := PC + I                          |
+| Jmp I             | Int⁴ | PC := PC + I                         |
 
 ¹Q2 wird als Int interpretiert.
 
 ²der Datentyp von Q1 ist hier egal. I ist int.
 
 ³der Datentyp von I ist int.
+
+⁴I ist hier ein 26-Bit Int (Wertebereich: [-2<sup>26</sup>:2<sup>26</sup>-1])
+
+⁵I muss in [-32767:32768] sein
+
+⁶I muss in [-32769:32766] sein
+
+⁷I muss in [1:65536] sein
+
+⁸I muss in [-1:65534] sein
