@@ -42,76 +42,81 @@ Kurzerklärung:
 * **R**   Ein Allgemeinregister muss hier angegeben werden
 * **F**   Ein Gleitkommaregister muss hier angegeben werden
 * **I16**   Ein 16-Bit großer Immediateoperand muss hier angegeben werden
+* **I16U**   Ein 16-Bit großer unsigned Immediateoperand muss hier angegeben werden
 * **I26**   Ein 26-Bit großer Immediateoperand muss hier angegeben werden
 
-| Mnemonik| Ziel | Quelle 1 | Quelle 2 |
-| :-| :-| :-| :-| 
-| Add     | R | R | R |
-| Sub     | R | R | R |
-| Mul     | R | R | R |
-| Sqrt    | R | R |   |
-| Div     | R | R | R |
-| Mod     | R | R | R |
-| Sla     | R | R | R |
-| Sra     | R | R | R |
-| Ce      | R | R | R |
-| Cne     | R | R | R |
-| Cg      | R | R | R |
-| Cl      | R | R | R |
-| Cge      | R | R | R |
-| Cle      | R | R | R |
-| Cgu     | R | R | R |
-| Clu     | R | R | R |
-| Cgeu     | R | R | R |
-| Cleu     | R | R | R |
-| IToF    | F | R |   |
-| UIToF   | F | R |   |
-| Not     | R | R |   |
-| And     | R | R | R |
-| Or      | R | R | R |
-| Xor     | R | R | R |
-| Xnor    | R | R | R |
-| Sll     | R | R | R |
-| Srl     | R | R | R |
-| Add.s   | F | F | F |
-| Sub.s   | F | F | F |
-| Mul.s   | F | F | F |
-| Squrt.s | F | F | F |
-| Div.s   | R | F | F |
-| Ce.s    | R | F | F |
-| Cne.s   | R | F | F |
-| Cg.s    | R | F | F |
-| Cl.s    | R | F | F |
-| Cge.s    | R | F | F |
-| Cle.s    | R | F | F |
-| FToI    | R | F |   |
-| FToUI   | R | F |   |
-| Addi    | R | R | I16 |
-| Subi    | R | R | I16 |
-| Muli    | R | R | I16 |
-| Divi    | R | R | I16 |
-| Modi    | R | R | I16 |
-| Slai    | R | R | I16 |
-| Srai    | R | R | I16 |
-| Cei     | R | R | I16 |
-| Cnei    | R | R | I16 |
-| Cgi     | R | R | I16 |
-| Cli     | R | R | I16 |
-| Cgui    | R | R | I16 |
-| Clui    | R | R | I16 |
-| Addis   | R | R | I16 |
-| Andi    | R | R | I16 |
-| Ori     | R | R | I16 |
-| Xori    | R | R | I16 |
-| Xnori   | R | R | I16 |
-| Slli    | R | R | I16 |
-| Srli    | R | R | I16 |
-| Load    | R | R | I16 |
-| Load.s  | F | R | I16 |
-| Store   | R | R | I16 |
-| Store.s | R | F | I16 |
-| Jreg    |   | R | I16 |
-| Bez     |   | R | I16 |
-| Bnez    |   | R | I16 |
-| Jal     | R |   | I16 |
-| Jmp     | R | R | I26 |
+| Syntax | Befehlssatzumsetzung | Kurzbeschreibung |
+| :-| :-| :-| 
+| Add R, R, R       |   |   |
+| Sub R, R, R       |   |   |
+| Mul R, R, R       |   |   |
+| Sqrt R, R         |   |   |
+| Div R, R, R       |   |   |
+| Mod R, R, R       |   |   |
+| Sla R, R, R       |   |   |
+| Sra R, R, R       |   |   |
+| Ce R, R, R        |   |   |
+| Cne R, R, R       |   |   |
+| Cg R, R, R        |   |   |
+| Cge R, R, R       |   |   |
+| Cl R, R, R        |   |   |
+| Cle R, R, R       |   |   |
+| Cgu R, R, R       |   |   |
+| Cgeu R, R, R      |   |   |
+| Clu R, R, R       |   |   |
+| Cleu R, R, R      |   |   |
+| Itof F, R         |   |   |
+| Uitof F, R        |   |   |
+| Not R, R          |   |   |
+| And R, R, R       |   |   |
+| Or  R, R, R       |   |   |
+| Xor  R, R, R      |   |   |
+| Xnor  R, R, R     |   |   |
+| Sll  R, R, R      |   |   |
+| Srl  R, R, R      |   |   |
+| Add.s F, F, F     |   |   |
+| Sub.s F, F, F     |   |   |
+| Mul.s F, F, F     |   |   |
+| Sqrt.s F, F, F    |   |   |
+| Div.s F, F, F     |   |   |
+| Ce.s R, F, F      |   |   |
+| Cne.s R, F, F     |   |   |
+| Cg.s R, F, F      |   |   |
+| Cge.s R, F, F     |   |   |
+| Cl.s R, F, F      |   |   |
+| Cle.s R, F, F     |   |   |
+| Ftoi R, F         |   |   |
+| Ftoui R, F        |   |   |
+| Addi R, R, I16    |   |   |
+| Subi R, R, I16    |   |   |
+| Muli R, R, I16    |   |   |
+| Divi R, R, I16    |   |   |
+| Modi R, R, I16    |   |   |
+| Slai R, R, I16    |   |   |
+| Srai R, R, I16    |   |   |
+| Cei R, R, I16     |   |   |
+| Cnei R, R, I16    |   |   |
+| Cgi R, R, I16     |   |   |
+| Cgei R, R, I16    |   |   |
+| Cli R, R, I16     |   |   |
+| Clei R, R, I16    |   |   |
+| Cgui R, R, I16    |   |   |
+| Cgeui R, R, I16   |   |   |
+| Clui R, R, I16    |   |   |
+| Cleui R, R, I16   |   |   |
+| Addis R, R, I16   |   |   |
+| Andi R, R, I16    |   |   |
+| Ori R, R, I16     |   |   |
+| Xori R, R, I16    |   |   |
+| Xnori R, R, I16   |   |   |
+| Slli R, R, I16    |   |   |
+| Srli R, R, I16    |   |   |
+| Load R, R, I16    |   |   |
+| Load.s F, R, I16  |   |   |
+| Store R, R, I16   |   |   |
+| Store.s R, F, I16 |   |   |
+| Jreg R            |   |   |
+| Bez R, I16        |   |   |
+| Bnez R, I16       |   |   |
+| Jal R, I16        |   |   |
+| Jmp I26           |   |   |
