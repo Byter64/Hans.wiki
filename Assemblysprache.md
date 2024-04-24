@@ -70,8 +70,8 @@ Kurzerklärung:
 | Or  R, R, R       | Bitstring/Bitstring | Z := Q1 | Q2          |
 | Xor  R, R, R      | Bitstring/Bitstring | Z := Q1 ^ Q2          |
 | Xnor  R, R, R     | Bitstring/Bitstring | Z := !(Q1 ^ Q2)       |
-| Sll  R, R, R      | Bitstring/Bitstring[^1] | Z := Q1 << Q2     |
-| Srl  R, R, R      | Bitstring/Bitstring[^1] | Z := Q1 >> Q2     |
+| Sll  R, R, R      | Bitstring/Bitstring¹ | Z := Q1 << Q2        |
+| Srl  R, R, R      | Bitstring/Bitstring¹ | Z := Q1 >> Q2        |
 | Add.s F, F, F     | Float/Float | Z := Q1 + Q2                  |
 | Sub.s F, F, F     | Float/Float | Z := Q1 - Q2                  |
 | Mul.s F, F, F     | Float/Float | Z := Q1 * Q2                  |
@@ -107,12 +107,12 @@ Kurzerklärung:
 | Ori R, R, I       | Bitstring/Bitstring | Z := Q1 | I           |
 | Xori R, R, I      | Bitstring/Bitstring | Z := Q1 ^ I           |
 | Xnori R, R, I     | Bitstring/Bitstring | Z := !(Q1 ^ I)        |
-| Slli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 << I      |
-| Srli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 >> I      |
+| Slli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 << I         |
+| Srli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 >> I         |
 | Load R, R, I      | Int/Int  | Z := RAM[Q1 + I]                 |
 | Load.s F, R, I    | Float/Int  | Z := RAM[Q1 + I]               |
-| Store R, R, I     | Int/Int² | RAM[Z + I] := Q1              |
-| Store.s R, F, I   | Int/Float³  | RAM[Z + I] := Q1           |
+| Store R, R, I     | Int/Int² | RAM[Z + I] := Q1                 |
+| Store.s R, F, I   | Int/Float³  | RAM[Z + I] := Q1              |
 | Jreg R            | Int | PC := Z                               |
 | Bez R, I          | Int | Falls Q1 == 0, dann PC := PC + I      |
 | Bnez R, I         | Int | Falls Q1 != 0, dann PC := PC + I      |
@@ -120,5 +120,7 @@ Kurzerklärung:
 | Jmp I             | Int | PC := PC + I                          |
 
 ¹Q2 wird als Int interpretiert.
+
 ²der Datentyp von Q1 ist hier egal. I ist int.
+
 ³der Datentyp von I ist int.
