@@ -7,29 +7,26 @@ Die Großschreibung der Mnemoniks, einschließlich der Registernamen (z.B. R14, 
 Die Assemblysprache unterstützt:
 1. 32 Allgemeineregister. Diese werden mit einem vorangehenden 'R' und einer Nummer zwischen 0 und 31 angesprochen. "R0" hat die Besonderheit, dass es ein Nullregister ist. Das bedeutet, sein Wert ist immer 0, und alle Veränderungen am Wert des Nullregisters sind wirkungslos.
 2. 32 Gleitkommaregister. Diese werden mit einem vorangehenden 'F' und einer Nummer zwischen 0 und 31 angesprochen.
-2. Immediateoperanden. Soweit nicht anders vermerkt sind alle Immediates vorzeichenbehaftet und haben einen Wertebereich von -2<sup>16</sup> bis 2<sup>16</sup>-1.
-2. Labels
-2. Sections
-2. @l, @h, @ha
-2. Erklären, dass Store vertauscht ist
-2. Kommentare mit ';'
-2. Erkläre Scope von Labels und Symbolen
+2. Immediateoperanden. Soweit nicht anders vermerkt sind alle Immediates vorzeichenbehaftet und müssen in [-2<sup>16</sup>:2<sup>16</sup>-1] sein.
+2. Label. Diese Markieren eine Stelle im Code und sollten immer bei Sprungbefehlen verwendet werden.
+2. Sections. Eine Section bildet einen in sich abgeschlossenen Codeblock. Sections können zur strukturierung des Codes verwendet werden. Es muss aber dabei beachtet werden, dass Symbolnamen (einschließlich Labeln) Sectionübergreifend einmalig sein müssen.
+2. @l, @h, @ha. Dies sind Anhängsel an Symbole (und Konstanten), um die unteren 16-Bit (@l), die oberen 16-Bit (@h) und die oberen 16-Bit mit algebraischer Korrektur (@ha) auszuwählen. Diese werden hauptsächlich in Kombination mit dem Addis Befehl verwendet, um eine Adresse vollständig in ein Register zu laden.
+2. Kommentare. Diese werden mit ';' begonnen. Alles ab ';' wird in der Zeile als Kommentar angesehen.
 
 ## Beispiel
 Dieses Beispiel berechnet die Gaußsumme auf naive Weiße, indem alle Zahlen bis zur gewünschten Zahl aufaddiert werden.
 ```
-.section .text     ;Markiere, das der kommende Code im ".test" Abschnitt liegt
-.set Startwert, 15 ;Erstelle eine Konstante mit dem Wert 15 und dem Namen Startwert
+.section .Mathe     ;Markiere, das der kommende Code im ".Mathe" Abschnitt liegt
+.set Startwert, 15 ;Erstelle ein Symbol mit dem Wert 15 und dem Namen "Startwert"
 
 ;Initialisiere die benötigten Register
-Addi R2, R0, Startwert ;Setze den Startwert
+Addi R2, R0, Startwert ;Setze R2 auf den Startwert (unser "Zähler")
 Add R1, R0, R0         ;Setze R1 auf 0
 
-Summieren:             ;Erstelle ein Label, um später hierher zurückzuspringen
+Summieren:             ;Erstelle ein Label (ein Label ist gleichzeitig ein Symbol), um später hierher zurückzuspringen
 Add R1, R1, R2         ;Summiere auf
 Subi R2, R2, 1         ;Reduziere den Zähler um eins
-Ce R3, R2, R0          ;Vergleiche, ob der Zähler gleich 0 ist
-Bez R3, Summieren      ;Falls der Vergleich "falsch" ergeben hat, summiere erneut auf
+Bnez R2, Summieren     ;Falls R2 != 0, summiere erneut auf
 
 Ende: 
 jmp Ende                 ;"Beende" das Programm
