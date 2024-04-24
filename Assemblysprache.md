@@ -36,87 +36,85 @@ jmp -1                 ;"Beende" das Programm
 ```
 
 # Assemblybefehle
-Die Mnemoniks für die Assemblersprache stimmen mit den "Kurznamen" der Befehle im [Befehlssatz](https://github.com/Byter64/Hans/wiki/Befehlssatz) überein, sofern das Mnemonik ein Äquivalent im Befehlssatz hat. Im Befehlssatz kann die Funktion eines Befehls nachgeschaut werden.
+Die Mnemoniks für die Assemblersprache stimmen mit den "Kurznamen" der Befehle im [Befehlssatz](https://github.com/Byter64/Hans/wiki/Befehlssatz) überein, sofern das Mnemonik ein Äquivalent im Befehlssatz hat.
 
 Kurzerklärung:
 * **R**   Ein Allgemeinregister muss hier angegeben werden
 * **F**   Ein Gleitkommaregister muss hier angegeben werden
-* **I16**   Ein 16-Bit großer Immediateoperand muss hier angegeben werden
-* **I16U**   Ein 16-Bit großer unsigned Immediateoperand muss hier angegeben werden
-* **I26**   Ein 26-Bit großer Immediateoperand muss hier angegeben werden
+* **I**   Ein Immediateoperand muss hier angegeben werden
 
-| Syntax | Befehlssatzumsetzung | Kurzbeschreibung |
+| Syntax | Datentyp| Kurzbeschreibung |
 | :-| :-| :-| 
-| Add R, R, R       |   |   |
-| Sub R, R, R       |   |   |
-| Mul R, R, R       |   |   |
-| Sqrt R, R         |   |   |
-| Div R, R, R       |   |   |
-| Mod R, R, R       |   |   |
-| Sla R, R, R       |   |   |
-| Sra R, R, R       |   |   |
-| Ce R, R, R        |   |   |
-| Cne R, R, R       |   |   |
-| Cg R, R, R        |   |   |
-| Cge R, R, R       |   |   |
-| Cl R, R, R        |   |   |
-| Cle R, R, R       |   |   |
-| Cgu R, R, R       |   |   |
-| Cgeu R, R, R      |   |   |
-| Clu R, R, R       |   |   |
-| Cleu R, R, R      |   |   |
-| Itof F, R         |   |   |
-| Uitof F, R        |   |   |
-| Not R, R          |   |   |
-| And R, R, R       |   |   |
-| Or  R, R, R       |   |   |
-| Xor  R, R, R      |   |   |
-| Xnor  R, R, R     |   |   |
-| Sll  R, R, R      |   |   |
-| Srl  R, R, R      |   |   |
-| Add.s F, F, F     |   |   |
-| Sub.s F, F, F     |   |   |
-| Mul.s F, F, F     |   |   |
-| Sqrt.s F, F, F    |   |   |
-| Div.s F, F, F     |   |   |
-| Ce.s R, F, F      |   |   |
-| Cne.s R, F, F     |   |   |
-| Cg.s R, F, F      |   |   |
-| Cge.s R, F, F     |   |   |
-| Cl.s R, F, F      |   |   |
-| Cle.s R, F, F     |   |   |
-| Ftoi R, F         |   |   |
-| Ftoui R, F        |   |   |
-| Addi R, R, I16    |   |   |
-| Subi R, R, I16    |   |   |
-| Muli R, R, I16    |   |   |
-| Divi R, R, I16    |   |   |
-| Modi R, R, I16    |   |   |
-| Slai R, R, I16    |   |   |
-| Srai R, R, I16    |   |   |
-| Cei R, R, I16     |   |   |
-| Cnei R, R, I16    |   |   |
-| Cgi R, R, I16     |   |   |
-| Cgei R, R, I16    |   |   |
-| Cli R, R, I16     |   |   |
-| Clei R, R, I16    |   |   |
-| Cgui R, R, I16    |   |   |
-| Cgeui R, R, I16   |   |   |
-| Clui R, R, I16    |   |   |
-| Cleui R, R, I16   |   |   |
-| Addis R, R, I16   |   |   |
-| Andi R, R, I16    |   |   |
-| Ori R, R, I16     |   |   |
-| Xori R, R, I16    |   |   |
-| Xnori R, R, I16   |   |   |
-| Slli R, R, I16    |   |   |
-| Srli R, R, I16    |   |   |
-| Load R, R, I16    |   |   |
-| Load.s F, R, I16  |   |   |
-| Store R, R, I16   |   |   |
-| Store.s R, F, I16 |   |   |
-| Jreg R            |   |   |
-| Bez R, I16        |   |   |
-| Bnez R, I16       |   |   |
-| Jal R, I16        |   |   |
-| Jmp I26           |   |   |
+| Add R, R, R       |   | Z := Q1 + Q2                     |
+| Sub R, R, R       |   | Z := Q1 - Q2                     |
+| Mul R, R, R       |   | Z := Q1 * Q2                     |
+| Sqrt R, R         |   | Z := √Q1                         |
+| Div R, R, R       |   | Z := Q1 / Q2                     |
+| Mod R, R, R       |   | Z := Q1 mod Q2                   |
+| Sla R, R, R       |   | Z := Q1 <<< Q2                   |
+| Sra R, R, R       |   | Z := Q1 >>> Q2                   |
+| Ce R, R, R        |   | Z := Q1 == Q2                    |
+| Cne R, R, R       |   | Z := Q1 != Q2                    |
+| Cg R, R, R        |   | Z := Q1 > Q2                     |
+| Cge R, R, R       |   | Z := Q1 >= Q2                    |
+| Cl R, R, R        |   | Z := Q1 < Q2                     |
+| Cle R, R, R       |   | Z := Q1 <= Q2                    |
+| Cgu R, R, R       |   | Z := Q1 > Q2                     |
+| Cgeu R, R, R      |   | Z := Q1 >= Q2                    |
+| Clu R, R, R       |   | Z := Q1 < Q2                     |
+| Cleu R, R, R      |   | Z := Q1 <= Q2                    |
+| Itof F, R         |   | Z := (float)Q1                   |
+| Uitof F, R        |   | Z := (float)Q1                   |
+| Not R, R          |   | Z := !Q1                         |
+| And R, R, R       |   | Z := Q1 & Q2                     |
+| Or  R, R, R       |   | Z := Q1 | Q2                     |
+| Xor  R, R, R      |   | Z := Q1 ^ Q2                     |
+| Xnor  R, R, R     |   | Z := !(Q1 ^ Q2)                  |
+| Sll  R, R, R      |   | Z := Q1 << Q2                    |
+| Srl  R, R, R      |   | Z := Q1 >> Q2                    |
+| Add.s F, F, F     |   | Z := Q1 + Q2                     |
+| Sub.s F, F, F     |   | Z := Q1 - Q2                     |
+| Mul.s F, F, F     |   | Z := Q1 * Q2                     |
+| Sqrt.s F, F, F    |   | Z := √Q1                         |
+| Div.s F, F, F     |   | Z := Q1 / Q2                     |
+| Ce.s R, F, F      |   | Z := Q1 == Q2                    |
+| Cne.s R, F, F     |   | Z := Q1 != Q2                    |
+| Cg.s R, F, F      |   | Z := Q1 > Q2                     |
+| Cge.s R, F, F     |   | Z := Q1 >= Q2                    |
+| Cl.s R, F, F      |   | Z := Q1 < Q2                     |
+| Cle.s R, F, F     |   | Z := Q1 <= Q2                    |
+| Ftoi R, F         |   | Z := (int)Q1                     |
+| Ftoui R, F        |   | Z := (unsigned int)Q1            |
+| Addi R, R, I      |   | Z := Q1 + I                      |
+| Subi R, R, I      |   | Z := Q1 - I                      |
+| Muli R, R, I      |   | Z := Q1 * I                      |
+| Divi R, R, I      |   | Z := Q1 / I                      |
+| Modi R, R, I      |   | Z := Q1 mod I                    |
+| Slai R, R, I      |   | Z := Q1 <<< I                    |
+| Srai R, R, I      |   | Z := Q1 >>> I                    |
+| Cei R, R, I       |   | Z := Q1 == I                     |
+| Cnei R, R, I      |   | Z := Q1 != I                     |
+| Cgi R, R, I       |   | Z := Q1 > I                      |
+| Cgei R, R, I      |   | Z := Q1 >= I                     |
+| Cli R, R, I       |   | Z := Q1 < I                      |
+| Clei R, R, I      |   | Z := Q1 <= I                     |
+| Cgui R, R, I      |   | Z := Q1 > I                      |
+| Cgeui R, R, I     |   | Z := Q1 >= I                     |
+| Clui R, R, I      |   | Z := Q1 < I                      |
+| Cleui R, R, I     |   | Z := Q1 <= I                     |
+| Addis R, R, I     |   | Z := Q1 + I                      |
+| Andi R, R, I      |   | Z := Q1 & I                      |
+| Ori R, R, I       |   | Z := Q1 | I                      |
+| Xori R, R, I      |   | Z := Q1 ^ I                      |
+| Xnori R, R, I     |   | Z := !(Q1 ^ I)                   |
+| Slli R, R, I      |   | Z := Q1 << I                     |
+| Srli R, R, I      |   | Z := Q1 >> I                     |
+| Load R, R, I      |   | Z := RAM[Q1 + I]                 |
+| Load.s F, R, I    |   | Z := RAM[Q1 + I]                 |
+| Store R, R, I     |   | RAM[Z + I] := Q1                 |
+| Store.s R, F, I   |   | RAM[Z + I] := Q1                 |
+| Jreg R            |   | PC := Z                          |
+| Bez R, I          |   | Falls Q1 == 0, dann PC := PC + I |
+| Bnez R, I         |   | Falls Q1 != 0, dann PC := PC + I |
+| Jal R, I          |   | Z := PC und PC := PC + I         |
+| Jmp I             |   | PC := PC + I                     |
