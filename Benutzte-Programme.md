@@ -7,7 +7,7 @@
 
 # Simulation
 
-* [Icarus Iverilog](https://github.com/steveicarus/iverilog): Simuliert Verilog-Schaltungen.[Quelle](https://bleyer.org/icarus/)
+* [Icarus Iverilog](https://github.com/steveicarus/iverilog): Simuliert Verilog-Schaltungen. [Quelle](https://bleyer.org/icarus/)
 * [GTKWave](https://gtkwave.sourceforge.net/): Visualisiert Simulationsergebnisse in Form von Wellenformen.
 
 # Synthese und Platzierung
