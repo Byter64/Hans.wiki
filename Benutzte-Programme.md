@@ -26,6 +26,8 @@
 
 * **fujprog:** Lädt Bitstreams auf das ULX3S-Board (Teil von OSS CAD Suite)
 
+* [HxD](https://mh-nexus.de/en/hxd/): Kann Speichermedien auf direkter Ebene öffnen und beschreiben
+
 ## Laden von Verilog-Projekten auf ULX3S
 
 1. Die Datei "Start.bat" von der OSS-CAD-Suite ausführen.
