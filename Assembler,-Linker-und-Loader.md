@@ -16,15 +16,18 @@ Wobei _Eingabe.Endung_ die Textdatei samt Endung ist, die assembliert werden sol
 ## Ausgabeformat des Assemblers
 
 Das Ausgabeformat des Assemblers ist eine Eigenkreation. Es ist mitunter auf Lesbarkeit für den Menschen ausgelegt. Das Ausgabeformat hat die Endung .out. Unsere .out Dateien gliedern sich wie folgt.
+
 ### Symbole
-Hier sind alle Symbole gelistet, die in einer Datei definiert oder verwendet wurden, außer Labels.
-**_Hier fertig schreiben, wenn Linker und Programmbauer richtig funktioniert_**
+Hier sind zum einen alle Symbole gelistet, die in dieser Datei definiert worden sind und **keine** Labels sind. Zum anderen werden alle Symbole, deren Wert nicht in dieser Datei definiert wurde, mit einem "?" als Wert hier aufgelistet.
 
-1. Symbole: Unter diesem Punkt werden alle Konstanten zusammengefasst, also alle Symbole, die **keine** Labels darstellen. Falls der Wert eines verwendeten Symbols nicht in dieser Datei definiert wurde, wird der Wert mit einem Fragezeichen angegeben.
-2. Abschnitte: Unter diesem Punkt werden alle in der Datei definierten Abschnitte aufgelistet. Jeder Abschnitt besteht aus drei Teilen: **Symbole** beinhaltet **alle** Symbole, die Labels darstellen und innerhalb dieses Abschnitts definiert sind. **Relokationen** beinhaltet alle Verwendungen von Symbolen, die nicht in dieser Datei definiert sind (siehe weiter unten [Relokationen](https://github.com/Byter64/Hans/wiki/Assembler,-Linker-und-Loader#Relokationen)). **Daten** beinhaltet den Programmcode dieses Abschnitts als Hexformat. Hierbei ist zu beachten, dass dieser Programmcode noch nicht funktionsfähig ist, falls noch Relokationen vorgenommen werden müssen.
+### Abschnitte 
+Hier sind alle relevanten Daten für die einzelnen Abschnitte (teilweise "Sections" genannt). Eine .out Datei kann mehrere Abschnitte, jedoch muss sie immer mindestens einen, beinhalten.
 
-### Relokationen
-Eine Relokation meint hier das Einsetzen von Daten. Diese werden in der Assemblerausgabe aufgeschrieben, wenn der Assembler diese nicht selbst ausführen konnte (z.B. weil das dafür nötige Symbol dem Assembler nicht bekannt ist). Der Linker hat dann die Aufgabe, dies Daten zu ersetzen, da zur Linkzeit die Werte aller Symbole bekannt sein müssen. (Anmerkung: Dies ist bei uns nur möglich, weil wir wissen, an welcher Speicheradresse unser Programm geladen wird. Bei z.B. geläufigen Betriebssystemen wie Windows oder Linux, muss der Loader teilweise noch Daten ersetzen.)
+#### Symbole
+Als erstes sind auch hier wieder Symbole gelistet. In dieser Symbolliste werden nur Symbole gelistet, die Labels sind **und** in diesem Abschnitt definiert worden sind.
+
+#### Relokationen
+Eine Relokation meint hier das Einsetzen von Daten. Diese werden in der Ausgabe aufgeschrieben, wenn der Assembler diese nicht selbst ausführen konnte (z.B. weil das dafür nötige Symbol dem Assembler nicht bekannt ist). Der Linker muss später diese Daten ersetzen, da zur Linkzeit die Werte aller Symbole bekannt sein müssen. (Anmerkung: Dies ist bei uns nur möglich, weil wir wissen, an welcher Speicheradresse unser Programm geladen wird. Bei z.B. geläufigen Betriebssystemen wie Windows oder Linux, muss der Loader teilweise noch Daten ersetzen.)
 
 Eine Relokation trägt folgende Daten:
 1. Den Index des (32-Bit) Bytes im Datenstring (Byteoffset)
@@ -33,42 +36,66 @@ Eine Relokation trägt folgende Daten:
 4. Eine Bitmaske, die zusätzlich angibt, welche Bits ersetzt werden sollen
 5. Ein zum Symbolwert zu addierender Wert, falls z.B. "Symbol + 10" im Assemblycode geschrieben steht 
 6. Der Name des Symbols
-7. Ob die Differenz zwischen dem Symbolwert und der Addresse, an der das zu ersetzende Byte steht, eingesetzt werden soll (Bei "Jmp", "Bez", "Bnez" und "Jal" der Fall".
+7. Ob die Differenz zwischen dem Symbolwert und der Addresse, an der das zu ersetzende Byte steht, eingesetzt werden soll (Bei "Jmp", "Bez", "Bnez" und "Jal" der Fall"
+8. Welcher Labeltyp dieses Relokaton hat ("none", "@l", "@h" oder "@ha")
 
-### Beispiel
+#### Daten
+Hier stehen die Daten des Abschnitts als Hex-Code und zwar sowohl Daten als auch Befehlscode des Abschnitts gemischt.
+(Jedoch sollten Daten nicht einfach im Programmfluss erstellt werden, da diese sonst als Befehle interpretiert werden.)
+Dabei gilt, dass ein Befehl genau 8 Hex-Stellen lang ist.
+Wenn der Abschnitt keine Relokationen hat, ist dieser Code theoretisch bereits ausführbereit, da er keine externen Abhängigkeiten hat.
+
+### Beispiel .asm
+```
+.section ErsterAbschnitt
+
+.set InErstemAbschnittDefiniertesSymbol, 256
+
+InErstemAbschnittDefiniertesLabel:
+Addi R1, R0, InErstemAbschnittDefiniertesSymbol
+Addi R2, R2, InZweitemAbschnittDefiniertesSymbol
+cei R3, R1, UndefiniertesSymbol
+bez R3, InErstemAbschnittDefiniertesLabel
+
+Ende:
+jmp Ende
+
+.section ZweiterAbschnitt
+
+.set InZweitemAbschnittDefiniertesSymbol 0x20 
+
+;Ein Abschnitt darf auch weder Code noch Daten enthalten
+```
+
+### Beispiel .out
 ```
 Symbole:
-.ZeigeR1AufLEDs:?
-.FibonacciKonstante:?
-.DiesIstNull:0
-.Zahlen:100
+.UndefiniertesSymbol:?
+.InZweitemAbschnittDefiniertesSymbol:32
+.InErstemAbschnittDefiniertesSymbol:256
 .__VASM:0
 .__MSDOSFS:0
 
 Abschnitte:
-MeinAbschnitt:
+ErsterAbschnitt:
 	Symbole:
-	.IndexIstUngerade:24
-	.FibonacciLoop:18
-	.Programmende:27
+	.Ende:4
+	.InErstemAbschnittDefiniertesLabel:0
 
 	Relokationen:
-	<28,16,16,65535,0,FibonacciKonstante,false>
-	<29,16,16,65535,0,ZeigeR1AufLEDs,true>
-	<31,6,26,67108863,0,ZeigeR1AufLEDs,true>
+	<2,16,16,0,0,UndefiniertesSymbol,false,none>
 
 	Daten:
-	00200000004000000060000000800000A0A40064F805001B808400018040000180600001E8640000A0A40064F405001B808400018020000180600001E8640000A0A40064F405001B8084000100620800E864000094A30002F80500180020180000401800A0A40064F80500120021100080010000FFE0000043FFFFFF40000000
-AndererAbschnitt:
+	8020010080420020A0610000F403FFFC43FFFFFF
+ZweiterAbschnitt:
 	Symbole:
-	.Endidus:1
 
 	Relokationen:
 
 	Daten:
-	F4010000C0210036
-
+	
 ```
+
 # Linker
 Der Linker verknüpft alle .out Dateien, die vom Assembler erstellt worden sind. Er löst die Symbole auf, die in anderen Dateien definiert wurden, als sie verwendet werden und hängt alle Abschnitte aneinander. Bei erfolgreichem Linken erzeugt der Linker am Ende eine program.bin, die den vollständigen Code enthält.
 
