@@ -106,10 +106,10 @@ Die ALU ist das Herz vom Hans. Sie verrechnet die anliegenden Daten mit der anli
 | 5 | IToF, UIToF |
 | 7 | Add.s, Sub.s, Cg.s, Cl.s |
 | 9 | Mul.s |
-| 10 | Sqrt.s (zurzeit nicht unterstützt) |
 | 16 | Sqrt* |
 | 32 | Mod*, Div* |
 | 36 | Div.s |
+| 52 | Sqrt.s|
 
 *Maximale Anzahl an Takten
 
