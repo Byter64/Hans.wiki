@@ -99,7 +99,6 @@ Kürzelerklärung:
 | Cl.s    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1011 | Z := Qf1 < Qf2 |
 | FToI    | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1110 | Z := (int)Qf1 |
 | FToUI   | R | 000000 xxxxx xxxxx xxxxx zzzzz 10 1111 | Z := (unsigned int)Qf1 |
-| ResetBP | R | 000001 zzzzz zzzzz zzzzz zzzzz zz zzzz | BP = 0 |
 | Addi    | I | 100000 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 + IMO |
 | Subi    | I | 100001 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 - IMO |
 | Muli    | I | 100010 xxxxx xxxxx xxxxxxxxxxxxxxxx | Z := Q1 · IMO |
