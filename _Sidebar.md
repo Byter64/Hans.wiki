@@ -1,5 +1,5 @@
 # 1. Anleitungen
-### 1.1 [Hans 1.0 Bedienungsanleitung](https://github.com/Byter64/Hans/wiki/Hans-1.0-Bedienungsanleitung)
+### 1.1 [Hans v1.0 Bedienungsanleitung](https://github.com/Byter64/Hans/wiki/Hans-v1.0-Bedienungsanleitung)
 ### 1.2 [Benutzte Programme](https://github.com/Byter64/Hans/wiki/Benutzte-Programme)
 ### 1.3 [Assemblysprache](https://github.com/Byter64/Hans/wiki/Assemblysprache)
 
