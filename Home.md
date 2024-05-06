@@ -8,4 +8,4 @@ Wenn du mit dem Hardwareentwurf unseres Hans' arbeiten willst, schau dir **2. Ha
 
 Für einen Überblick, welche Programme wir für was in diesem Projekt benutzt haben (auch zum selber ausprobieren), gibt es diese (wahrscheinlich unvollständige) Seite: [Benutzte Programme](https://github.com/Byter64/Hans/wiki/Benutzte-Programme)
 
-Der Hans
+Der Hans soll primär eine Videospielkonsole. Verwendbar ist er natürlich für vieles. Insgesamt ist das hier ein Hobbyprojekt, das durch Lust und Laune herangewachsen ist. In kurz findet sich hier alles, worauf wir Lust hatten. Dazu gehören beispielsweise ein eigener Prozessor und ein eigener Assembler plus Linker. 
