@@ -103,3 +103,10 @@ Der Linker ist Teil des Programmbauers. Der Programmbauer befindet sich in Progr
 WARNUNG: Die Assembler Version des Programmbauers für LINUX ist veraltet, weswegen der Programmbauer nutzlos für LINUX ist
 
 # Loader
+Der Loader besteht aus zwei Teilen. Zum einen muss das vom Programmbauer erzeugte Programm auf eine SD-Karte geladen werden. Zum anderen muss der Hans diese Daten von der SD-Karte in seinen RAM laden.
+
+## Programm auf die SD-Karte laden
+Hierfür gibt es (bis jetzt) keine Automatisierung. Wir verwenden dafür das Programm [HxD](https://mh-nexus.de/en/hxd/), welches es ermöglicht ohne DateiSystem auf eine SD-Karte zu schreiben. Die Daten müssen auf den physischen Datenträger direkt an Adresse 0 (aus der .txt Ausgabe des Programmbauers) kopiert werden.
+
+## Programm auf den Hans Laden
+Dafür liest der Hans mithilfe eines SD-Kartenlesermoduls zuerst das erste Byte aus, in dem die Programmgröße steht. Anschließend, werden soviele Bytes in den RAM kopiert, wie das Programm groß ist. Das erste Datenbyte wird dabei an Adresse 0 des RAMs abgelegt und ist damit auch der erste Befehl, den der Prozessor anschließend ausführt.
