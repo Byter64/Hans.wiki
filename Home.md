@@ -7,3 +7,5 @@ Wenn du ein Programm für unseren Hans schreiben willst, schau am besten in die 
 Wenn du mit dem Hardwareentwurf unseres Hans' arbeiten willst, schau dir **2. Hardware** in der Seitenleiste an.
 
 Für einen Überblick, welche Programme wir für was in diesem Projekt benutzt haben (auch zum selber ausprobieren), gibt es diese (wahrscheinlich unvollständige) Seite: [Benutzte Programme](https://github.com/Byter64/Hans/wiki/Benutzte-Programme)
+
+Der Hans
