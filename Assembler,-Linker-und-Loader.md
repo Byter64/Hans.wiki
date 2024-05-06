@@ -1,4 +1,4 @@
-Dieser Artikel beschreibt die Nutzung des Assemblers, des Linkers und des Loaders.
+Dieser Artikel beschreibt die Funktionsweise des Assemblers, des Linkers und des Loaders.
 Für die Programmiersprache siehe [Assemblysprache](https://github.com/Byter64/Hans/wiki/Assemblysprache).
 
 # Assembler
