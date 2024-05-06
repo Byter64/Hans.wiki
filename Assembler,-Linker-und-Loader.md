@@ -97,9 +97,9 @@ ZweiterAbschnitt:
 ```
 
 # Linker
-Der Linker verknüpft alle .out Dateien, die vom Assembler erstellt worden sind. Er löst die Symbole auf, die in anderen Dateien definiert wurden, als sie verwendet werden und hängt alle Abschnitte aneinander. Bei erfolgreichem Linken erzeugt der Linker am Ende eine program.bin, die den vollständigen Code enthält.
+Der Linker verknüpft alle .out Dateien, die vom Assembler erstellt worden sind. Er löst die Symbole auf, die in einer Datei verwendet werden, aber in einer anderen Datei definiert worden sind. Außerdem löst er alle Relokationen auf, und hängt die Daten (nach Auflösung der Relokationen) aller Abschnitte hintereinander. Der Abschnitt mit dem Namen "Start" wird dabei immer an erste Stelle gestellt. Bei allen anderen Abschnitten ist die Reihenfolge willkürlich. Bei erfolgreichem Linken erzeugt der Linker am Ende eine program.bin, die den vollständigen Code enthält. Zusätzlich dazu schreibt der Linker an den Anfang der Ausgabe die Größe der beim Linken erstellten Datei (Hier schlechte Aufgabenteilung. Das sollte nicht vom Linker übernommen werden). Optional kann statt einer .bin auch eine .txt Datei ausgegeben, in der dieselben Daten allerdings in Hex codiert stehen.
 
 Der Linker ist Teil des Programmbauers. Der Programmbauer befindet sich in Programmbauer/Executables.
-WARNUNG: Die Assembler Version des Programmbauers für LINUX ist noch veraltet, weswegen der Programmbauer effektiv noch nutzlos für LINUX ist
+WARNUNG: Die Assembler Version des Programmbauers für LINUX ist veraltet, weswegen der Programmbauer nutzlos für LINUX ist
 
 # Loader
