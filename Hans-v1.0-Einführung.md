@@ -21,7 +21,16 @@ Store R1, R3, 0  ;"Speichere" den Zustand der Knöpfe in den LEDs
 jmp Schleife     ;Wiederhole das Programm
 ```
 # LEDs, Knöpfe und Bild
-Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bildausgang, ansprechen. Dies ist über die normalen Store und Load Befehle möglich. Dabei müssen für die entsprechenden Objekte bestimmte Bits der Adresse auf eins sein.
+Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bildausgang, ansprechen. Dies ist über die normalen Store und Load Befehle möglich. Dabei müssen für die entsprechenden Objekte bestimmte Bits der Adresse auf eins sein. Ist eines dieser Bits gesetzt, wird nicht mehr mit dem RAM kommuniziert, sondern mit den entsprechenden Objekten.
+
+| Bit | Funktion | Lesbar | Beschreibbar | Daten |
+| - | - | - | - | - |
+| 31 | Bildpuffer | Ja | Ja | Bits [7:0]: X Position<br>Bits [15:8]: Y Position |
+| 30 | Knöpfe | Ja | Nein | Bit 0: An/Aus¹<br>Bit 1: F1<br>Bit 2: F2<br>Bit 3: Oben<br> Bit 4: Unten<br>Bit 5: Links<br>Bit 6: Rechts |
+| 29 | LEDs | Nein | Ja | Bit 0: Rechteste LED<br>...<br>Bit 7: Linkeste LED |
+
+Anmerkungen:
+1. Der An/Aus Knopf ist low-aktiv. Das heißt, sein Wert ist standardmäßig auf 1 und wird zu 0 solange er gedrückt wird.
 
 # Kennzahlen 
 ## Prozessor
@@ -36,8 +45,6 @@ Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bil
 * Knöpfe: 7 (hoch, runter, links, rechts, F1, F2, An/Aus)
 
 Wichtige Infos:
-1. Wie spreche ich den Bildpuffer an?
-1. Wie kann ich die Knöpfe lesen?
 1. Wie kann ich ein mein Programm assemblieren? (Hier auf die entsprechende Wikiseite verweisen)
 1. Wie kann ich mein Programm auf den Hans laden?
 1. Der SD-Kartenleser funktioniert nicht immer.
