@@ -2,7 +2,7 @@ Herzlich willkommen in unserem Wiki.
 
 Wenn du ganz neu hier bist, lies am besten erstmal diese Seite.
 
-Wenn du ein Programm für unseren Hans schreiben willst, schau am besten in die [Hans v1.0 Bedienungsanleitung](https://github.com/Byter64/Hans/wiki/Hans-v1.0-Bedienungsanleitung) rein. Zur Zeit steht nur [Assembly](https://github.com/Byter64/Hans/wiki/Assemblysprache) als Sprache zur Verfügung.
+Wenn du ein Programm für unseren Hans schreiben willst, schau am besten in die [Hans v1.0 Einführung](https://github.com/Byter64/Hans/wiki/Hans-v1.0-Einf%C3%BChrung) rein. Zur Zeit steht nur [Assembly](https://github.com/Byter64/Hans/wiki/Assemblysprache) als Sprache zur Verfügung.
 
 Wenn du mit dem Hardwareentwurf unseres Hans' arbeiten willst, schau dir **2. Hardware** in der Seitenleiste an.
 
