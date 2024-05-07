@@ -8,8 +8,8 @@ Die Assemblysprache unterstützt:
 1. 32 Allgemeineregister. Diese werden mit einem vorangehenden 'R' und einer Nummer zwischen 0 und 31 angesprochen. "R0" hat die Besonderheit, dass es ein Nullregister ist. Das bedeutet, sein Wert ist immer 0, und alle Veränderungen am Wert des Nullregisters sind wirkungslos.
 2. 32 Gleitkommaregister. Diese werden mit einem vorangehenden 'F' und einer Nummer zwischen 0 und 31 angesprochen.
 2. Immediateoperanden. Soweit nicht anders vermerkt sind alle Immediates vorzeichenbehaftet und müssen in [-2<sup>16</sup>:2<sup>16</sup>-1] sein.
-2. Label. Diese Markieren eine Stelle im Code und sollten immer bei Sprungbefehlen verwendet werden.
-2. Sections. Eine Section bildet einen in sich abgeschlossenen Codeblock. Sections können zur strukturierung des Codes verwendet werden. Es muss aber dabei beachtet werden, dass Symbolnamen (einschließlich Labeln) Sectionübergreifend einmalig sein müssen.
+2. Labels. Diese Markieren eine Stelle im Code und sollten immer bei Sprungbefehlen verwendet werden.
+2. Abschnitte. Ein Abschnitt bildet einen in sich abgeschlossenen Codeblock. Abschnitte können zur Strukturierung des Codes verwendet werden. Es muss aber dabei beachtet werden, dass Symbolnamen (einschließlich Labeln) abschnittübergreifend einmalig sein müssen.
 2. @l, @h, @ha. Dies sind Anhängsel an Symbole (und Konstanten), um die unteren 16-Bit (@l), die oberen 16-Bit (@h) und die oberen 16-Bit mit algebraischer Korrektur (@ha) auszuwählen. Diese werden hauptsächlich in Kombination mit dem Addis Befehl verwendet, um eine Adresse vollständig in ein Register zu laden.
 2. Kommentare. Diese werden mit ';' begonnen. Alles ab ';' wird in der Zeile als Kommentar angesehen.
 
