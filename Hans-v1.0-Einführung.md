@@ -48,6 +48,12 @@ Wie bereits erwähnt, ist der Prozess, das Programm auf die SD-Karte zu laden, n
 7. Oben Links in der Speicherübersicht von HxD (Bei Adresse 0) Rechtsklick -> Schreiben
 8. Strg + S -> Ja, um die Änderungen auf die SD-Karte zu schreiben
 
+In Bildern:
+![image](https://github.com/Byter64/Hans/assets/50293046/98ec0948-1751-4a17-9a5a-b834c4873b9a)
+
+
+Die fertig bespielte SD-Karte kann nun in den SD-Kartenslot des ULX3S gesteckt werden. Der ULX3S kann danach an den Strom angeschlossen werden. Falls das Programm nach ein paar Sekunden nicht startet, muss der ULX3S nochmal vom Strom genommen werden und wieder dran gehängt werden. Manchmal startet leider der SD-Kartenleser des Hans nicht korrekt, weswegen in solch einem Fall das ganze Board eben "neugestartet" werden muss.
+
 # Kennzahlen 
 ## Prozessor
 * Taktrate: 20 MHz
@@ -59,10 +65,3 @@ Wie bereits erwähnt, ist der Prozess, das Programm auf die SD-Karte zu laden, n
 * Farbtiefe: 8 Bit, (3 Bit rot, 3 Bit grün, 2 Bit blau)
 * LEDs: 8 Stück
 * Knöpfe: 7 (hoch, runter, links, rechts, F1, F2, An/Aus)
-
-Wichtige Infos:
-1. Wie kann ich ein mein Programm assemblieren? (Hier auf die entsprechende Wikiseite verweisen)
-1. Wie kann ich mein Programm auf den Hans laden?
-1. Der SD-Kartenleser funktioniert nicht immer.
-1. PARTYYYYYYYY
-1. Bitte Doom für Hans porten. Bei Fragen bitte an uns wenden.
