@@ -21,7 +21,7 @@ Store R1, R3, 0  ;"Speichere" den Zustand der Knöpfe in den LEDs
 jmp Schleife     ;Wiederhole das Programm
 ```
 # LEDs, Knöpfe und Bild
-Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bildausgang, ansprechen.
+Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bildausgang, ansprechen. Dies ist über die normalen Store und Load Befehle möglich. Dabei müssen für die entsprechenden Objekte bestimmte Bits der Adresse auf eins sein.
 
 # Kennzahlen 
 ## Prozessor
