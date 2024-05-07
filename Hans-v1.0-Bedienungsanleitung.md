@@ -25,7 +25,7 @@ Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bil
 
 # Kennzahlen 
 ## Prozessor
-* Prozessortaktrate: 20 Mhz
+* Taktrate: 20 MHz
 * Minimale Takte pro Zyklus/Befehl: 5
 * Register: 1 Nullregister, 31 allgemeine Register, 32 Floatregister
 
