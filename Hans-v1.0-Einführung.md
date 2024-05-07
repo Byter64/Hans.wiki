@@ -32,6 +32,22 @@ Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bil
 Anmerkungen:
 1. Der An/Aus Knopf ist low-aktiv. Das heißt, sein Wert ist standardmäßig auf 1 und wird zu 0 solange er gedrückt wird.
 
+# Assemblieren und auf Hans laden
+
+Für das Assemblieren steht der Programmbauer ([hier](https://github.com/Byter64/Hans/tree/main/Programmbauer/Executables/32-Bit)) zur Verfügung. In diesem wird der Ordner des Programms angegeben und der Zielordner, in den das fertige Programm gespeichert werden soll. Danach müssen die Knöpfe wie im Bild gezeigt gedrückt werden. Falls Fehler kommen, werden diese im Log ausgegeben. Weil wir den Prozess, das Programm auf die SD-Karte zu laden, noch nicht automatisiert haben, wird die Ausgabe als Hex Datei gebraucht. Für mehr Infos siehe [Assembler, Linker und Loader](https://github.com/Byter64/Hans/wiki/Assembler,-Linker-und-Loader).
+![image](https://github.com/Byter64/Hans/assets/50293046/8d203cf0-3653-4dcb-a522-900d9e7cf4b0)
+
+Wie bereits erwähnt, ist der Prozess, das Programm auf die SD-Karte zu laden, noch nicht automatisiert. Deswegen muss dies händisch erledigt werden. Dafür wird natürlich ein SD-Kartenleser gebraucht, oder anderweitige Geräte, um eine SD-Karte mit dem Rechner zu beschreiben. Hier ist wichtig, dass die SD-Karte ohne Dateisystem beschrieben wird, weil das Programm an Adresse 0 in der SD-Karte stehen muss. Mit einem Dateisystem kann das nicht gewährleistet werden. Für das Beschreiben der SD-Karte verwenden wir das Programm [HxD](https://mh-nexus.de/de/hxd/) und geben hier auch eine Anleitung für dieses Programm:
+
+1. HxD mit Administratorrechten starten
+2. Auf Extras -> Datenträger öffnen...
+3. Den Haken bei "Schreibgeschützt öffnen" entfernen
+4. Den SD-Karte unter "Physische Datenträger" auswählen
+5. OK drücken, Warnung lesen und OK drücken
+6. Das Programm aus der programm.txt kopieren
+7. Oben Links in der Speicherübersicht von HxD (Bei Adresse 0) Rechtsklick -> Schreiben
+8. Strg + S -> Ja, um die Änderungen auf die SD-Karte zu schreiben
+
 # Kennzahlen 
 ## Prozessor
 * Taktrate: 20 MHz
