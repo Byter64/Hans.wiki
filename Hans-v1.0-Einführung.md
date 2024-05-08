@@ -8,7 +8,7 @@ Das Assemblyprogramm kann in mehrere Dateien aufgeteilt werden, jedoch müssen a
 ## Beispielprogramm
 Dieses Programm kartiert jeden Knopf auf eine LED des Boards. Wenn ein Knopf also gedrückt wird, leuchtet die ihm zugewiesene LED auf.
 ``` asm
-.section Start
+.section Start   ;Beginne den Abschnitt "Start"
 
 Addi R1, R0, 1   ;Setze R1 auf 1
 Slli R1, R1, 29  ;Setze R1 auf Adresse für LEDs
