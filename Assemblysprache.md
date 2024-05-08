@@ -40,88 +40,89 @@ jmp Ende                 ;"Beende" das Programm
 Die Mnemoniks für die Assemblersprache stimmen mit den "Kurznamen" der Befehle im [Befehlssatz](https://github.com/Byter64/Hans/wiki/Befehlssatz) überein, sofern das Mnemonik ein Äquivalent im Befehlssatz hat.
 
 Kurzerklärung:
-* **R**   Ein Allgemeinregister muss hier angegeben werden
-* **F**   Ein Gleitkommaregister muss hier angegeben werden
-* **I**   Ein Immediateoperand muss hier angegeben werden
-* **Z**   Das erste angegebene Register
-* **Q1**  Das zweite angegebene Register (bei Bez und Bnez das erste)
-* **Q2** Des dritte angegebene Register
+* **R1**  Ein allgemeines Register (Quelle 1)
+* **R2**  Ein zweites allgemeines Register (Quelle 2)
+* **F1**  Ein Float Register (Quelle 1)
+* **F2**  Ein zweites Float Register (Quelle 2)
+* **Z**   Ein allgemeines Register (Ziel der Operation)
+* **ZF**  Ein Float Register (Ziel der Operation)
+* **I**   Ein Immediateoperand
 
 | Syntax | Datentyp (Ergebnis/Operanden) | Kurzbeschreibung |
 | :-| :-| :-| 
-| Add R, R, R       | Int/Int  | Z := Q1 + Q2                     |
-| Sub R, R, R       | Int/Int  | Z := Q1 - Q2                     |
-| Mul R, R, R       | Int/Int  | Z := Q1 * Q2                     |
-| Sqrt R, R         | Int/Int  | Z := √Q1                         |
-| Div R, R, R       | Int/Int  | Z := Q1 / Q2                     |
-| Mod R, R, R       | Int/Int  | Z := Q1 mod Q2                   |
-| Sla R, R, R       | Int/Int  | Z := Q1 <<< Q2                   |
-| Sra R, R, R       | Int/Int  | Z := Q1 >>> Q2                   |
-| Ce R, R, R        | Bool/Int  | Z := Q1 == Q2                   |
-| Cne R, R, R       | Bool/Int  | Z := Q1 != Q2                   |
-| Cg R, R, R        | Bool/Int  | Z := Q1 > Q2                    |
-| Cge R, R, R       | Bool/Int  | Z := Q1 >= Q2                   |
-| Cl R, R, R        | Bool/Int  | Z := Q1 < Q2                    |
-| Cle R, R, R       | Bool/Int  | Z := Q1 <= Q2                   |
-| Cgu R, R, R       | Bool/Uint  | Z := Q1 > Q2                   |
-| Cgeu R, R, R      | Bool/Uint  | Z := Q1 >= Q2                  |
-| Clu R, R, R       | Bool/Uint  | Z := Q1 < Q2                   |
-| Cleu R, R, R      | Bool/Uint  | Z := Q1 <= Q2                  |
-| Itof F, R         | Float/Int  | Z := (float)Q1                 |
-| Uitof F, R        | Float/Uint  | Z := (float)Q1                |
-| Not R, R          | Bitstring/Bitstring | Z := ~Q1              |
-| And R, R, R       | Bitstring/Bitstring | Z := Q1 & Q2          |
-| Or  R, R, R       | Bitstring/Bitstring | Z := Q1 | Q2          |
-| Xor  R, R, R      | Bitstring/Bitstring | Z := Q1 ^ Q2          |
-| Xnor  R, R, R     | Bitstring/Bitstring | Z := !(Q1 ^ Q2)       |
-| Sll  R, R, R      | Bitstring/Bitstring¹ | Z := Q1 << Q2        |
-| Srl  R, R, R      | Bitstring/Bitstring¹ | Z := Q1 >> Q2        |
-| Add.s F, F, F     | Float/Float | Z := Q1 + Q2                  |
-| Sub.s F, F, F     | Float/Float | Z := Q1 - Q2                  |
-| Mul.s F, F, F     | Float/Float | Z := Q1 * Q2                  |
-| Sqrt.s F, F, F    | Float/Float | Z := √Q1                      |
-| Div.s F, F, F     | Float/Float | Z := Q1 / Q2                  |
-| Ce.s R, F, F      | Bool/Float | Z := Q1 == Q2                  |
-| Cne.s R, F, F     | Bool/Float | Z := Q1 != Q2                  |
-| Cg.s R, F, F      | Bool/Float | Z := Q1 > Q2                   |
-| Cge.s R, F, F     | Bool/Float | Z := Q1 >= Q2                  |
-| Cl.s R, F, F      | Bool/Float | Z := Q1 < Q2                   |
-| Cle.s R, F, F     | Bool/Float | Z := Q1 <= Q2                  |
-| Ftoi R, F         | Int/Float  | Z := (int)Q1                   |
-| Ftoui R, F        | Uint/Float  | Z := (unsigned int)Q1         |
-| Addi R, R, I      | Int/Int | Z := Q1 + I                       |
-| Subi R, R, I      | Int/Int | Z := Q1 - I                       |
-| Muli R, R, I      | Int/Int | Z := Q1 * I                       |
-| Divi R, R, I      | Int/Int | Z := Q1 / I                       |
-| Modi R, R, I      | Int/Int | Z := Q1 mod I                     |
-| Slai R, R, I      | Int/Int | Z := Q1 <<< I                     |
-| Srai R, R, I      | Int/Int | Z := Q1 >>> I                     |
-| Cei R, R, I       | Bool/Int | Z := Q1 == I                     |
-| Cnei R, R, I      | Bool/Int | Z := Q1 != I                     |
-| Cgi R, R, I       | Bool/Int | Z := Q1 > I                      |
-| Cgei R, R, I      | Bool/Int⁵ | Z := Q1 >= I                    |
-| Cli R, R, I       | Bool/Int | Z := Q1 < I                      |
-| Clei R, R, I      | Bool/Int⁶ | Z := Q1 <= I                    |
-| Cgui R, R, I      | Bool/Uint | Z := Q1 > I                     |
-| Cgeui R, R, I     | Bool/Uint⁷ | Z := Q1 >= I                   |
-| Clui R, R, I      | Bool/Uint | Z := Q1 < I                     |
-| Cleui R, R, I     | Bool/Uint⁸ | Z := Q1 <= I                   |
-| Addis R, R, I     | Int/Int | Z := Q1 + (I << 16)               |
-| Andi R, R, I      | Bitstring/Bitstring | Z := Q1 & I           |
-| Ori R, R, I       | Bitstring/Bitstring | Z := Q1 | I           |
-| Xori R, R, I      | Bitstring/Bitstring | Z := Q1 ^ I           |
-| Xnori R, R, I     | Bitstring/Bitstring | Z := !(Q1 ^ I)        |
-| Slli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 << I         |
-| Srli R, R, I      | Bitstring/Bitstring¹ | Z := Q1 >> I         |
-| Load R, R, I      | Int/Int  | Z := RAM[Q1 + I]                 |
-| Load.s F, R, I    | Float/Int  | Z := RAM[Q1 + I]               |
-| Store R, R, I     | Int/Int² | RAM[Z + I] := Q1                 |
-| Store.s R, F, I   | Int/Float³  | RAM[Z + I] := Q1              |
-| Jreg R            | Int | PC := Z                               |
-| Bez R, I          | Int | Falls Q1 == 0, dann springe zu I      |
-| Bnez R, I         | Int | Falls Q1 != 0, dann springe zu I      |
-| Jal R, I          | Int/Int | Z := PC und springe danach zu I   |
-| Jmp I             | Int⁴ | Springe zu I                         |
+| Add Z, Q1, Q2       | Int/Int  | Z := Q1 + Q2                    |
+| Sub Z, Q1, Q2       | Int/Int  | Z := Q1 - Q2                    |
+| Mul Z, Q1, Q2       | Int/Int  | Z := Q1 * Q2                    |
+| Sqrt Z, Q1         | Int/Int  | Z := √Q1                         |
+| Div Z, Q1, Q2       | Int/Int  | Z := Q1 / Q2                    |
+| Mod Z, Q1, Q2       | Int/Int  | Z := Q1 mod Q2                  |
+| Sla Z, Q1, Q2       | Int/Int  | Z := Q1 <<< Q2                  |
+| Sra Z, Q1, Q2       | Int/Int  | Z := Q1 >>> Q2                  |
+| Ce Z, Q1, Q2        | Bool/Int  | Z := Q1 == Q2                  |
+| Cne Z, Q1, Q2       | Bool/Int  | Z := Q1 != Q2                  |
+| Cg Z, Q1, Q2        | Bool/Int  | Z := Q1 > Q2                   |
+| Cge Z, Q1, Q2       | Bool/Int  | Z := Q1 >= Q2                  |
+| Cl Z, Q1, Q2        | Bool/Int  | Z := Q1 < Q2                   |
+| Cle Z, Q1, Q2       | Bool/Int  | Z := Q1 <= Q2                  |
+| Cgu Z, Q1, Q2       | Bool/Uint  | Z := Q1 > Q2                  |
+| Cgeu Z, Q1, Q2      | Bool/Uint  | Z := Q1 >= Q2                 |
+| Clu Z, Q1, Q2       | Bool/Uint  | Z := Q1 < Q2                  |
+| Cleu Z, Q1, Q2      | Bool/Uint  | Z := Q1 <= Q2                 |
+| Itof ZF, Q1         | Float/Int  | Z := (float)Q1                |
+| Uitof ZF, Q1        | Float/Uint  | Z := (float)Q1               |
+| Not Z, Q1          | Bitstring/Bitstring | Z := ~Q1              |
+| And Z, Q1, Q2       | Bitstring/Bitstring | Z := Q1 & Q2         |
+| Or  Z, Q1, Q2       | Bitstring/Bitstring | Z := Q1 | Q2         |
+| Xor  Z, Q1, Q2      | Bitstring/Bitstring | Z := Q1 ^ Q2         |
+| Xnor  Z, Q1, Q2     | Bitstring/Bitstring | Z := !(Q1 ^ Q2)      |
+| Sll  Z, Q1, Q2      | Bitstring/Bitstring¹ | Z := Q1 << Q2       |
+| Srl  Z, Q1, Q2      | Bitstring/Bitstring¹ | Z := Q1 >> Q2       |
+| Add.s ZF, F1, F2     | Float/Float | Z := Q1 + Q2                |
+| Sub.s ZF, F1, F2     | Float/Float | Z := Q1 - Q2                |
+| Mul.s ZF, F1, F2     | Float/Float | Z := Q1 * Q2                |
+| Sqrt.s ZF, F1, F2    | Float/Float | Z := √Q1                    |
+| Div.s ZF, F1, F2     | Float/Float | Z := Q1 / Q2                |
+| Ce.s Z, F1, F2      | Bool/Float | Z := Q1 == Q2                 |
+| Cne.s Z, F1, F2     | Bool/Float | Z := Q1 != Q2                 |
+| Cg.s Z, F1, F2      | Bool/Float | Z := Q1 > Q2                  |
+| Cge.s Z, F1, F2     | Bool/Float | Z := Q1 >= Q2                 |
+| Cl.s Z, F1, F2      | Bool/Float | Z := Q1 < Q2                  |
+| Cle.s Z, F1, F2     | Bool/Float | Z := Q1 <= Q2                 |
+| Ftoi Z, F1         | Int/Float  | Z := (int)Q1                   |
+| Ftoui Z, F1        | Uint/Float  | Z := (unsigned int)Q1         |
+| Addi Z, Q1, I      | Int/Int | Z := Q1 + I                       |
+| Subi Z, Q1, I      | Int/Int | Z := Q1 - I                       |
+| Muli Z, Q1, I      | Int/Int | Z := Q1 * I                       |
+| Divi Z, Q1, I      | Int/Int | Z := Q1 / I                       |
+| Modi Z, Q1, I      | Int/Int | Z := Q1 mod I                     |
+| Slai Z, Q1, I      | Int/Int | Z := Q1 <<< I                     |
+| Srai Z, Q1, I      | Int/Int | Z := Q1 >>> I                     |
+| Cei Z, Q1, I       | Bool/Int | Z := Q1 == I                     |
+| Cnei Z, Q1, I      | Bool/Int | Z := Q1 != I                     |
+| Cgi Z, Q1, I       | Bool/Int | Z := Q1 > I                      |
+| Cgei Z, Q1, I      | Bool/Int⁵ | Z := Q1 >= I                    |
+| Cli Z, Q1, I       | Bool/Int | Z := Q1 < I                      |
+| Clei Z, Q1, I      | Bool/Int⁶ | Z := Q1 <= I                    |
+| Cgui Z, Q1, I      | Bool/Uint | Z := Q1 > I                     |
+| Cgeui Z, Q1, I     | Bool/Uint⁷ | Z := Q1 >= I                   |
+| Clui Z, Q1, I      | Bool/Uint | Z := Q1 < I                     |
+| Cleui Z, Q1, I     | Bool/Uint⁸ | Z := Q1 <= I                   |
+| Addis Z, Q1, I     | Int/Int | Z := Q1 + (I << 16)               |
+| Andi Z, Q1, I      | Bitstring/Bitstring | Z := Q1 & I           |
+| Ori Z, Q1, I       | Bitstring/Bitstring | Z := Q1 | I           |
+| Xori Z, Q1, I      | Bitstring/Bitstring | Z := Q1 ^ I           |
+| Xnori Z, Q1, I     | Bitstring/Bitstring | Z := !(Q1 ^ I)        |
+| Slli Z, Q1, I      | Bitstring/Bitstring¹ | Z := Q1 << I         |
+| Srli Z, Q1, I      | Bitstring/Bitstring¹ | Z := Q1 >> I         |
+| Load Z, Q1, I      | Int/Int  | Z := RAM[Q1 + I]                 |
+| Load.s ZF, Q1, I    | Float/Int  | Z := RAM[Q1 + I]              |
+| Store Z, Q1, I     | Int/Int² | RAM[Z + I] := Q1                 |
+| Store.s Z, F1, I   | Int/Float³  | RAM[Z + I] := Q1              |
+| Jreg Q1            | Int | PC := Z                               |
+| Bez Q1, I          | Int | Falls Q1 == 0, dann springe zu I      |
+| Bnez Q1, I         | Int | Falls Q1 != 0, dann springe zu I      |
+| Jal Z, I          | Int/Int | Z := PC und springe danach zu I    |
+| Jmp I             | Int⁴ | Springe zu I                          |
 
 ¹Q2 wird als Int interpretiert.
 
