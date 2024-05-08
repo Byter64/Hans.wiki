@@ -42,7 +42,7 @@ Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bil
 | Bit | Funktion | Lesbar | Beschreibbar | Daten |
 | - | - | - | - | - |
 | Adresse[31] | Bildpuffer¹ | Ja | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
-| Adresse[30] | Knöpfe | Ja | Nein | Bit 6: Rechts<br>Bit 5: Links<br>Bit 4: UntenBit 3: Oben<br>Bit 2: F2<br>Bit 1: F1<br>Bit 0: An/Aus²<br> |
+| Adresse[30] | Knöpfe | Ja | Nein | Bit 5: Rechts<br>Bit 4: Links<br>Bit 3: UntenBit 2: Oben<br>Bit 1: F2<br>Bit 0: F1<br> |
 | Adresse[29] | LEDs | Nein | Ja | Bit 7: Linkeste LED<br>...<br>Bit 0: Rechteste LED |
 
 Anmerkungen:
