@@ -11,7 +11,7 @@ Um dich mit der Arbeitsweise vertraut zu machen, wird hier eine Schritt für Sch
 1. Erstelle in diesem Ordner eine Datei namens "Start.asm". Achte dabei darauf, dass die Endung tatsächlich ".asm" ist. Am besten aktivierst du "Dateinamenerweiterungen anzeigen".
 1. Öffne die erstellte Datei mit dem Texteditor deiner Wahl. Wir empfehlen [Notepad++](https://notepad-plus-plus.org/downloads/), da wir für diesen Syntaxhervorhebungen geschrieben haben (zu finden im Ordner Programme\00_NotepadSyntaxHighlighter).
 
-Jetzt wollen wir ein Programm erstellen, bei dem auf jede LED ein Knopf kartiert wird. Das heißt, dass zu jedem Knopf immer eine LED aufleuchtet, wenn man diesen drückt. Dazu muss der Zustand der Knöpfe zuerst abgefragt werden. Gedrückter Knopf == 1, ungedrückter Knopf == 0. Diese Zustände müssen dann an die LEDs geschickt werden. Auch hier gilt LED leuchtet == 1, LED leuchtet nicht == 0. Das ganze muss natürlich die ganze Zeit passieren, weswegen es in einer Schleife ausgeführt werden muss.
+Jetzt wollen wir ein Programm erstellen, bei dem auf jede LED ein Knopf kartiert wird. Das heißt, dass zu jedem Knopf immer eine LED aufleuchtet, wenn man diesen drückt. Dazu muss der Zustand der Knöpfe zuerst abgefragt werden. Gedrückter Knopf == 1, ungedrückter Knopf == 0. Diese Zustände müssen dann an die LEDs geschickt werden. Auch hier gilt LED leuchtet == 1, LED leuchtet nicht == 0. Das ganze muss natürlich die ganze Zeit passieren, weswegen das Abfragen und schicken in einer Schleife ausgeführt werden muss.
 
 1. Öffne die Datei "Start.asm" (mit Notepad++)
 1. Beginne einen Abschnitt namens "Start"
