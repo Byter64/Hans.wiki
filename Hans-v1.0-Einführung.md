@@ -5,8 +5,21 @@ Assemblersprache (kurz Assembly) ist eine einfache Programmiersprache. Die Grund
 
 Das Assemblyprogramm kann in mehrere Dateien aufgeteilt werden, jedoch müssen all diese Dateien mit ".asm" enden, damit sie vom Programmbauer erfasst werden. außerdem müssen diese Dateien alle in einem Ordner liegen (Unterordner sind erlaubt). Eine Datei muss immer mindestens einen Abschnitt (.section _Abschnittname_) beinhalten. Jedes Programm sollte einen Abschnitt namens "Start" haben, da ein so benannter Abschnitt immer der Anfang des Programms sein wird. Wichtig noch anzumerken: das Register R0 ist ein Nullregister, sein Wert ist immer 0 und kann nicht überschrieben werden. Für mehr Informationen und eine Übersicht aller verfübaren Assemblybefehle siehe [Assemblysprache](https://github.com/Byter64/Hans/wiki/Assemblysprache).
 
-## Beispielprogramm
-Dieses Programm kartiert jeden Knopf auf eine LED des Boards. Wenn ein Knopf also gedrückt wird, leuchtet die ihm zugewiesene LED auf.
+## Beispielprojekt
+Um dich mit der Arbeitsweise vertraut zu machen, wird hier eine Schritt für Schritt Anleitung gegeben, wie man Projekte erstellt.
+1. Erstelle einen Ordner an einem beliebigen Ort auf deinem Rechner. In diesem werden alle Dateien landen, die zu diesem Projekt gehören.
+1. Erstelle in diesem Ordner eine Datei namens "Start.asm". Achte dabei darauf, dass die Endung tatsächlich ".asm" ist. Am besten aktivierst du "Dateinamenerweiterungen anzeigen".
+1. Öffne die erstellte Datei mit dem Texteditor deiner Wahl. Wir empfehlen [Notepad++](https://notepad-plus-plus.org/downloads/), da wir für diesen Syntaxhervorhebungen geschrieben haben (zu finden im Ordner Programme\00_NotepadSyntaxHighlighter).
+
+Jetzt wollen wir ein Programm erstellen, bei dem auf jede LED ein Knopf kartiert wird. Das heißt, dass zu jedem Knopf immer eine LED aufleuchtet, wenn man diesen drückt. Dazu muss der Zustand der Knöpfe zuerst abgefragt werden. Gedrückter Knopf == 1, ungedrückter Knopf == 0. Diese Zustände müssen dann an die LEDs geschickt werden. Auch hier gilt LED leuchtet == 1, LED leuchtet nicht == 0. Das ganze muss natürlich die ganze Zeit passieren, weswegen es in einer Schleife ausgeführt werden muss.
+
+1. Öffne die Datei "Start.asm" (mit Notepad++)
+1. Beginne einen Abschnitt namens "Start"
+1. Speichere die "Knopfadresse" und die "LEDAdresse" (siehe unten den Abschnitt [LEDs, Knöpfe und Bild](https://github.com/Byter64/Hans/wiki/Hans-v1.0-Einf%C3%BChrung/#leds-kn%C3%B6pfe-und-bild))
+1. Lade den Zustand der Knöpfe in ein freies Register
+1. Speichere den Zustand der Knöpfe auf die LEDs
+1. Setze die letzten beiden Schritte in eine Schleife
+
 ``` asm
 .section Start   ;Beginne den Abschnitt "Start"
 
