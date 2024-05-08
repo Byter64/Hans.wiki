@@ -47,7 +47,7 @@ Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe, inklusive den Bil
 
 Anmerkungen:
 1. Für den Bildpuffer wird die Position des Pixels wie folgt bestimmt: Adresse [15:8]: Y Position, Bits [7:0]: X Position.
-2. Der An/Aus Knopf ist low-aktiv. Das heißt, sein Wert ist standardmäßig auf 1 und wird zu 0 solange er gedrückt wird.
+3. Der An/Aus Knopf wird in der Hardware zum Resetten benutzt, wodurch ein neues Programm wieder geladen werden kann.
 
 # Assemblieren und auf Hans laden
 
