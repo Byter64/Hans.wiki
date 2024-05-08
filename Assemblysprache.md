@@ -115,10 +115,10 @@ Kurzerklärung:
 | Store R, R, I     | Int/Int² | RAM[Z + I] := Q1                 |
 | Store.s R, F, I   | Int/Float³  | RAM[Z + I] := Q1              |
 | Jreg R            | Int | PC := Z                               |
-| Bez R, I          | Int | Falls Q1 == 0, dann PC := PC + I      |
-| Bnez R, I         | Int | Falls Q1 != 0, dann PC := PC + I      |
-| Jal R, I          | Int/Int | Z := PC und PC := PC + I          |
-| Jmp I             | Int⁴ | PC := PC + I                         |
+| Bez R, I          | Int | Falls Q1 == 0, dann springe zu I      |
+| Bnez R, I         | Int | Falls Q1 != 0, dann springe zu I      |
+| Jal R, I          | Int/Int | Z := PC und springe danach zu I   |
+| Jmp I             | Int⁴ | Springe zu I                         |
 
 ¹Q2 wird als Int interpretiert.
 
