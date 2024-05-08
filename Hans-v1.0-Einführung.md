@@ -5,6 +5,9 @@ Assemblersprache (kurz Assembly) ist eine einfache Programmiersprache. Die Grund
 
 Das Assemblyprogramm kann in mehrere Dateien aufgeteilt werden, jedoch müssen all diese Dateien mit ".asm" enden, damit sie vom Programmbauer erfasst werden. außerdem müssen diese Dateien alle in einem Ordner liegen (Unterordner sind erlaubt). Eine Datei muss immer mindestens einen Abschnitt (.section _Abschnittname_) beinhalten. Ein Abschnitt ist ein Block, der Daten und Befehle beinhaltetet. Er dient zur Strukturierung des Programms. Jedes Programm sollte einen Abschnitt namens "Start" haben, da ein so benannter Abschnitt immer der Anfang des Programms sein wird. Wichtig noch anzumerken: das Register R0 ist ein Nullregister, sein Wert ist immer 0 und kann nicht überschrieben werden. Für mehr Informationen und eine Übersicht aller verfübaren Assemblybefehle siehe [Assemblysprache](https://github.com/Byter64/Hans/wiki/Assemblysprache).
 
+Anmerkung: Es ist wichtig zu erwähnen, dass ein Abschnitt **nicht** einer Funktion entspricht. Das Konzept von Funktionen wie es in C, Java und co. existiert, gibt es in Assembly nicht. Jedoch können Funktionen mithilfe von Jal als "Funktionsaufruf" und Jreg als "Rücksprung zu direkt nach dem Funktionsaufruf" simuliert werden.
+Konvention bei Abschnitten ist normalerweise einen "data" Abschnitt zu haben, der nur Daten enthält und einen Abschnitt "text", der nur Programmcode enthält. Wir wollen eine etwas andere (esoterischere) Aufteilung durch Abschnitte erzwingen. Nämlich dass ein Abschnitt in sich zusammengehörige Daten und Code bündelt, ähnlich einer Klasse bzw. Namespaces in Sprachen wie C, Java und co.
+
 ## Beispielprojekt
 Um dich mit der Arbeitsweise vertraut zu machen, wird hier eine Schritt für Schritt Anleitung gegeben, wie man Projekte erstellt.
 1. Erstelle einen Ordner an einem beliebigen Ort auf deinem Rechner. In diesem werden alle Dateien landen, die zu diesem Projekt gehören.
