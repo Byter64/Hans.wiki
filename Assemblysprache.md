@@ -15,7 +15,7 @@ Die Assemblysprache unterstützt:
 
 ## Beispiel
 Dieses Beispiel berechnet die Gaußsumme auf naive Weiße, indem alle Zahlen bis zur gewünschten Zahl aufaddiert werden.
-```
+```asm
 .section .Mathe     ;Markiere, das der kommende Code im ".Mathe" Abschnitt liegt
 .set Startwert, 15 ;Erstelle ein Symbol mit dem Wert 15 und dem Namen "Startwert"
 
