@@ -45,7 +45,7 @@ Hier stehen die Daten des Abschnitts als Hex-Code und zwar sowohl Daten als auch
 Dabei gilt, dass ein Befehl genau 8 Hex-Stellen lang ist.
 Wenn der Abschnitt keine Relokationen hat, ist dieser Code theoretisch bereits ausführbereit, da er keine externen Abhängigkeiten hat.
 
-### Beispiel .asm
+### Beispiel .hasm
 ```
 .section ErsterAbschnitt
 
