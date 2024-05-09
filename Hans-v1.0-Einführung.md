@@ -1,5 +1,16 @@
 Hallo Welt! Du willst ein Spiel für den Hans entwickeln? Dann bist du hier genau richtig. Hier soll der Hans aus (Assembly-)Programmierersicht erklärt werden. An Vorkenntnissen sollte man zumindest wissen, was Assembly ist, und wenn man sein eigenes Spiel auch testen möchte, sollte man ein [ULX3S](https://radiona.org/ulx3s/) FPGA Board besitzen (erhältlich z.B. über Mouser).
 
+# Den Hans auf einen ULX3S spielen
+Um den Hans auf einen ULX3S zu spielen, wird die [OSS-CAD-Suite](https://github.com/YosysHQ/oss-cad-suite-build) und die ulx3s.bit Datei aus Hans/Hardwareentwurf/FPGATests benötigt. Danach muss Folgendes gemacht werden:
+
+1. Öffne "start.bat" aus der OSS-CAD-Suite
+1. Navigiere in den Ordner FPGATests, wo sich die ulx3s.bit Datei befindet (cd *Dateipfad*)
+1. Schließe den ULX3S mit einem Mikro-USB Kabel an deinen Rechner an. Das Kabel muss Daten übertragen können.
+1. Lade die ulx3s.bit Datei auf den Flash-Speicher des FPGA-Boards (fujprog -j flash ulx3s.bit)
+
+Wenn das Laden erfolgreich beendet worden ist, ist der Hans "installiert". Jedes mal, wenn der ULX3S mit dem Strom verbunden wird, startet der Hans nun automatisch, inklusive dem Programm auf der eingesteckten SD-Karte
+
+
 # Ein Assemblyprogramm schreiben
 Assemblersprache (kurz Assembly) ist eine einfache Programmiersprache. Die Grundregel, die diese Programmiersprache ausmacht ist: Ein Befehl in Assembly wird in genau einen Befehl für den Prozessor umgewandelt (nicht in zwei, nicht in drei, sondern genau einen). Dabei hat die Assemblysprache eines Prozessors meistens mehr Befehle als der Befehlssatz selbst, weil Assembly bereits einige Komfortfunktionen bietet.
 
