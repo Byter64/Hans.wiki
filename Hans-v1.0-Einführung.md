@@ -87,4 +87,4 @@ Die fertig bespielte SD-Karte kann nun in den SD-Kartenslot des ULX3S gesteckt w
 * Bildauflösung: 160 x 120
 * Farbtiefe: 8 Bit, (3 Bit rot, 3 Bit grün, 2 Bit blau)
 * LEDs: 8 Stück
-* Knöpfe: 7 (hoch, runter, links, rechts, F1, F2, An/Aus)
+* Knöpfe: 6 Verwendbare (hoch, runter, links, rechts, F1, F2), 1 Resetknopf (An/Aus)
