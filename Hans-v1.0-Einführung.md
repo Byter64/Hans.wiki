@@ -51,17 +51,32 @@ Wenn du das Programm soweit fertig hast, kannst du unter [Assemblieren und auf H
 
 
 # LEDs, Knöpfe und Bild
-Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe (außer dem An/Aus Knopf), inklusive den Bildausgang, ansprechen. Dies ist über die normalen Store und Load Befehle möglich. Dabei müssen für die entsprechenden Objekte bestimmte Bits der Adresse auf eins sein. Ist eines dieser Bits gesetzt, wird nicht mehr mit dem RAM kommuniziert, sondern mit den entsprechenden Objekten. 
+Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe (außer dem An/Aus Knopf), inklusive den Bildausgang, ansprechen. Dies ist durch memory-mapping mithilfe der normalen Store und Load Befehle möglich. Dabei müssen für die entsprechenden Objekte die oberen 8 Bit der Adresse einen bestimmten Wert haben. Ist solch ein Wert gegeben, wird mit dem entsprechenden Objekt kommuniziert anstatt mit dem RAM.
 
-| Bit | Funktion | Lesbar | Beschreibbar | Daten |
+| Adresse[31:24] | Funktion | Lesbar | Beschreibbar | Daten |
 | - | - | - | - | - |
-| Adresse[31] | Bildpuffer¹ | Ja | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
-| Adresse[30] | Knöpfe² | Ja | Nein | Bit 5: Rechts<br>Bit 4: Links<br>Bit 3: Unten<br>Bit 2: Oben<br>Bit 1: F2<br>Bit 0: F1<br> |
-| Adresse[29] | LEDs | Nein | Ja | Bit 7: Linkeste LED<br>...<br>Bit 0: Rechteste LED |
+| 0b00000001 | LEDs | Nein | Ja | Bit 7: Linkeste LED<br>...<br>Bit 0: Rechteste LED |
+| 0b00000010 | LEDs | Nein | Ja | Bit 15: Linkeste LED<br>...<br>Bit 8: Rechteste LED |
+| 0b00000011 | LEDs | Nein | Ja | Bit 23: Linkeste LED<br>...<br>Bit 16: Rechteste LED |
+| 0b00000100 | LEDs | Nein | Ja | Bit 31: Linkeste LED<br>...<br>Bit 24: Rechteste LED |
+| 0b00000101 | Bildpuffer 1¹ | Ja | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
+| 0b00000110 | Bildpuffer 2¹ | Ja | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
+| 0b00000111 | Bildpuffer wechseln | Nein | Ja | Egal |
+| 0b00001000 | Knöpfe² | Ja | Nein | Bit 5: Rechts<br>Bit 4: Links<br>Bit 3: Unten<br>Bit 2: Oben<br>Bit 1: F2<br>Bit 0: F1<br> |
+
 
 Anmerkungen:
-1. Für den Bildpuffer wird die Position des Pixels wie folgt bestimmt: Adresse [15:8]: Y Position, Bits [7:0]: X Position.
+1. Für die Bildpuffer werden die Positionen des Pixels wie folgt bestimmt: Adresse [15:8]: Y Position, Bits [7:0]: X Position.
 2. Der An/Aus Knopf kann wie bereits erwähnt nicht abgefragt werden. 
+
+Bildpuffer:
+Es gibt zwei Bildpuffer. Dabei wird immer einer von beiden für den Bildausgang gelesen. Unabhängig davon, welcher gerade angezeigt wird, können beide angesprochen werden. Standardmäßig wird der erste Bildpuffer angezeigt. Der zweite Bildpuffer existiert, um screen tearing zu vermeiden. Um dies erfolgreich zu tun sollte folgende Schrittfolge eingehalten werden:
+1. Bildpuffer 1 anzeigen
+2. Auf Bildpuffer 2 das neue Bild schreiben
+3. Bildpuffer tauschen (Bildpuffer 2 wird jetzt angezeigt)
+4. Auf Bildpuffer 1 das neue Bild schreiben
+5. Bildpuffer tauschen (Bildpuffer 1 wird jetzt angezeigt)
+6. usw.
 
 An/Aus Knopf:
 Dieser Knopf kann gedrückt werden, um den ganzen Hans zurückzusetzen.
