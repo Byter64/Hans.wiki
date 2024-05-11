@@ -59,8 +59,8 @@ Der Hans kann die auf dem Board befindlichen LEDs und Knöpfe (außer dem An/Aus
 | 0b00000010 | LEDs | Nein | Ja | Bit 15: Linkeste LED<br>...<br>Bit 8: Rechteste LED |
 | 0b00000011 | LEDs | Nein | Ja | Bit 23: Linkeste LED<br>...<br>Bit 16: Rechteste LED |
 | 0b00000100 | LEDs | Nein | Ja | Bit 31: Linkeste LED<br>...<br>Bit 24: Rechteste LED |
-| 0b00000101 | Bildpuffer 1¹ | Ja | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
-| 0b00000110 | Bildpuffer 2¹ | Ja | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
+| 0b00000101 | Bildpuffer 1¹ | Nein | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
+| 0b00000110 | Bildpuffer 2¹ | Nein | Ja | Bit[7:5]: Rot<br> Bit[4:2]: Grün<br> Bit[1:0]: Blau |
 | 0b00000111 | Bildpuffer wechseln | Nein | Ja | Egal |
 | 0b00001000 | Knöpfe² | Ja | Nein | Bit 5: Rechts<br>Bit 4: Links<br>Bit 3: Unten<br>Bit 2: Oben<br>Bit 1: F2<br>Bit 0: F1<br> |
 
